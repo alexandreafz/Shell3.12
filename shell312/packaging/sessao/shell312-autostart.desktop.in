@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Shell 3.12 (session)
+Name[pt_BR]=Shell 3.12 (sessão)
+Comment=Only does something in the "Plasma (Shell 3.12)" session
+Comment[pt_BR]=Só faz algo na sessão "Plasma (Shell 3.12)"
+Exec=@SHELL312_LIBEXEC@/shell312-laco
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=1

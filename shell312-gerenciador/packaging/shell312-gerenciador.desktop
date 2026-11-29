@@ -1,0 +1,32 @@
+[Desktop Entry]
+Type=Application
+Name=Shell 3.12 Manager
+Name[pt_BR]=Shell 3.12 Gerenciador
+GenericName=Retro full-screen desktop
+GenericName[pt_BR]=Área de trabalho retrô em tela cheia
+Comment=Opens a full-screen retro desktop with your programs
+Comment[pt_BR]=Abre em tela cheia uma área de trabalho retrô com os seus programas
+Exec=shell312-gerenciador
+Icon=shell312-gerenciador
+Terminal=false
+Categories=Qt;KDE;System;
+Keywords=retro;classic;program groups;
+Keywords[pt_BR]=retrô;clássico;gerenciador de programas;
+StartupNotify=true
+StartupWMClass=shell312-gerenciador
+Actions=Alternar;Gerenciador;Restaurar;
+
+[Desktop Action Alternar]
+Name=Open or close Shell 3.12 mode
+Name[pt_BR]=Abrir ou fechar o modo Shell 3.12
+Exec=shell312-gerenciador --alternar
+
+[Desktop Action Gerenciador]
+Name=Program Groups only
+Name[pt_BR]=Só o Gerenciador de Programas
+Exec=shell312-gerenciador --gerenciador
+
+[Desktop Action Restaurar]
+Name=Restore Plasma borders and panels
+Name[pt_BR]=Restaurar bordas e painéis do Plasma
+Exec=shell312-gerenciador --restaurar

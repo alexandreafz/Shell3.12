@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<path d="M10 18 L16.0 4 L22 18 Z" fill="#f2d39b" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M13.4 9.3 L16.0 4 L18.6 9.3 Z" fill="#e01818" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
+<rect x="10" y="18" width="12" height="34" fill="#e01818" stroke="#000" stroke-width="1.2"/>
+<rect x="17.439999999999998" y="18.6" width="3.5999999999999996" height="32.8" fill="#8a0000" opacity="0.55"/>
+<rect x="11.6" y="18.6" width="2.16" height="32.8" fill="#fff" opacity="0.35"/>
+<rect x="10" y="52" width="12" height="6" fill="#b8b8b8" stroke="#000" stroke-width="1.2"/>
+<line x1="10" y1="55" x2="22" y2="55" stroke="#707070" stroke-width="1"/>
+<path d="M26 18 L32.0 4 L38 18 Z" fill="#f2d39b" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M29.4 9.3 L32.0 4 L34.6 9.3 Z" fill="#20a020" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
+<rect x="26" y="18" width="12" height="34" fill="#20a020" stroke="#000" stroke-width="1.2"/>
+<rect x="33.44" y="18.6" width="3.5999999999999996" height="32.8" fill="#0a5a0a" opacity="0.55"/>
+<rect x="27.6" y="18.6" width="2.16" height="32.8" fill="#fff" opacity="0.35"/>
+<rect x="26" y="52" width="12" height="6" fill="#b8b8b8" stroke="#000" stroke-width="1.2"/>
+<line x1="26" y1="55" x2="38" y2="55" stroke="#707070" stroke-width="1"/>
+<path d="M42 18 L48.0 4 L54 18 Z" fill="#f2d39b" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M45.4 9.3 L48.0 4 L50.6 9.3 Z" fill="#2050e0" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
+<rect x="42" y="18" width="12" height="34" fill="#2050e0" stroke="#000" stroke-width="1.2"/>
+<rect x="49.44" y="18.6" width="3.5999999999999996" height="32.8" fill="#0a2080" opacity="0.55"/>
+<rect x="43.6" y="18.6" width="2.16" height="32.8" fill="#fff" opacity="0.35"/>
+<rect x="42" y="52" width="12" height="6" fill="#b8b8b8" stroke="#000" stroke-width="1.2"/>
+<line x1="42" y1="55" x2="54" y2="55" stroke="#707070" stroke-width="1"/>
+</svg>

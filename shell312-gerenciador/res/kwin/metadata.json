@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [{"Name": "alexandreafz"}],
+        "Category": "Plasma 6 Window Decorations",
+        "Description": "Bordas de janela do Shell 3.12, com a caixa do menu de controle (usado pelo shell312-gerenciador)",
+        "EnabledByDefault": true,
+        "Id": "kwin4_decoration_qml_shell312g",
+        "License": "MIT",
+        "Name": "Shell 3.12 (shell312-gerenciador)",
+        "Version": "2.0"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

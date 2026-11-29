@@ -1,0 +1,320 @@
+# Traduções para o inglês: português<TAB>inglês (escritos como no código C++)
+ (carregando, falta %1h%2)	 (charging, %1h%2 left)
+ (na tomada)	 (plugged in)
+ — %1 livres de %2	 — %1 free of %2
+ — não montado	 — not mounted
+%1 desligado	%1 off
+%1 já é usado por %2.	%1 is already used by %2.
+%1 ligado	%1 on
+%1 não lida(s) · %2 no total	%1 unread · %2 in total
+%1 programas	%1 programs
+%1\nSom: %2\nMicrofone: %3\n%4\n%5\n\nClique: abre a Bandeja. Botão direito: opções.	%1\nSound: %2\nMicrophone: %3\n%4\n%5\n\nClick: opens the Tray. Right button: options.
+&Abrir a Bandeja	&Open the Tray
+&Abrir\tEnter	&Open\tEnter
+&Alterar ícone...	Change &Icon...
+&Alternar para	&Switch To
+&Alternar para...\tCtrl+Esc	S&witch To...\tCtrl+Esc
+&Arquivo	&File
+&Arquivo:	&File:
+&Atualizar lista de programas	&Refresh Program List
+&Aviso no canto da tela ao chegar notificação	&Pop-up in the screen corner for new notifications
+&Bandeja (programas e notificações)	&Tray (programs and notifications)
+&Bateria	&Battery
+&Bordas de janela clássicas em todos os programas	Classic window &borders in all programs
+&Confirmar ao sair do Shell 3.12	&Confirm on Exit
+&Copiar...\tF8	&Copy...\tF8
+&Cor...	&Color...
+&Definir cores personalizadas...	&Define Custom Colors...
+&Descrição:	&Description:
+&Desligar o computador...	Shut &Down the Computer...
+&Em cascata\tShift+F5	&Cascade\tShift+F5
+&Esquemas de cores	Color &Schemes
+&Excluir	&Delete
+&Excluir\tDel	&Delete\tDel
+&Fechar programas minimizados	&Close Minimized Programs
+&Fechar\tAlt+F4	&Close\tAlt+F4
+&Fechar\tCtrl+F4	&Close\tCtrl+F4
+&Finalizar tarefa	&End Task
+&Foco ao passar o mouse	&Focus Follows Mouse
+&Grupo de programas	Program &Group
+&Item de programa	Program &Item
+&Itens escolhidos abaixo	&Items chosen below
+&Janela	&Window
+&Lado a lado	&Tile
+&Lado a lado\tShift+F4	&Tile\tShift+F4
+&Limpar todas	&Clear All
+&Linha de comando:	&Command Line:
+&Lista de Tarefas...\tCtrl+Esc	&Window List...\tCtrl+Esc
+&Maximizar acima dos ícones	Maximize &Above Icons
+&Microfone	&Microphone
+&Mini bandeja na área de trabalho	&Mini tray on the desktop
+&Minimizar	&Minimize
+&Minimizar ao usar	&Minimize on Use
+&Minimizar todas as janelas\tMeta+'	&Minimize All Windows\tMeta+'
+&Modo:	&Mode:
+&Mostrar na área de trabalho	&Show on the desktop
+&Mostrar no grupo	&Show in Group
+&Mover	&Move
+&Mover...\tF7	&Move...\tF7
+&Nome do programa:	Program &name:
+&Nomes embaixo dos ícones	&Names below icons
+&Notificações	&Notifications
+&Novo...	&New...
+&Não perturbe	&Do Not Disturb
+&Ocultar os painéis do Plasma	&Hide the Plasma panels
+&Opções	&Options
+&Organizar automaticamente	&Auto Arrange
+&Organizar ícones	&Arrange Icons
+&Padrão	&Default
+&Paleta	Color &Palette
+&Paleta de cores >>	Color &Palette >>
+&Para o grupo:	&To group:
+&Pasta de trabalho:	&Working Directory:
+&Piscar o ícone minimizado quando algo chegar	&Blink the minimized icon when something arrives
+&Procurar...	&Browse...
+&Propriedades...\tAlt+Enter	&Properties...\tAlt+Enter
+&Próxima\tCtrl+F6	Nex&t\tCtrl+F6
+&Página do autor no GitHub	Author\'s &GitHub Page
+&Rede	&Network
+&Rede ligada	&Network On
+&Remover esquema	&Remove Scheme
+&Restaurar	&Restore
+&Sair do Shell 3.12...	E&xit Shell 3.12...
+&Salvar configurações ao sair	&Save Settings on Exit
+&Salvar esquema	&Save Scheme
+&Salvar esquema como:	&Save Scheme As:
+&Sobre a Bandeja...	&About the Tray...
+&Sobre o Shell 3.12...	&About Shell 3.12...
+&Som	&Sound
+&Tamanho	&Size
+&Tamanho do relógio...	Clock &Size...
+&Tamanho: %1 px	&Size: %1 px
+&Tamanho: %1 px (um ícone)	&Size: %1 px (one icon)
+&Voltar para o canto	&Back to the corner
+1 programa	1 program
+3 mensagens novas	3 new messages
+<a href=\"#\" style=\"color:#000080; font-weight:bold;\">Calendário »</a>	<a href=\"#\" style=\"color:#000080; font-weight:bold;\">Calendar »</a>
+A&brir	&Open
+A&brir\tEnter	&Open\tEnter
+Abra (restaure) um grupo de programas antes de criar um item.	Open (restore) a program group before creating an item.
+Abre a Bandeja (programas da bandeja e notificações).	Opens the Tray (tray programs and notifications).
+Abre numa janela comum, sem mexer no Plasma.	Opens in a normal window, without touching Plasma.
+Abre o Bluetooth das Configurações do Sistema do KDE (kcmshell6 kcm_bluetooth)	Opens Bluetooth in the KDE System Settings (kcmshell6 kcm_bluetooth)
+Abre o modo Shell 3.12, ou fecha se já estiver aberto.	Opens Shell 3.12 mode, or closes it if already open.
+Abre só o Gerenciador de Programas, sem a área de trabalho e sem mexer no Plasma.	Opens only the Program Groups window, without the desktop and without touching Plasma.
+Abrir	Open
+Abrir ou fechar o modo Shell 3.12	Open or close Shell 3.12 mode
+Acessórios	Accessories
+Aj&uda	&Help
+Ajuda de Cores	Colors Help
+Alterar ícone	Change Icon
+Alternar	Toggle
+Arquivo	File
+As notificações estão sendo mostradas pelo Plasma (o plasmashell está aberto).	Notifications are being shown by Plasma (plasmashell is running).
+Assistente do Plasma para conectar um aparelho novo (bluedevil-wizard)	Plasma wizard to connect a new device (bluedevil-wizard)
+Atalho	Shortcut
+Atalho global (abrir/fechar o modo Shell 3.12)	Global shortcut (open/close Shell 3.12 mode)
+Ativa	Active
+Atualizar lista de programas	Refresh Program List
+Aviso	Notice
+Azul claro	Light Blue
+Bandeja	Tray
+Barra de menus	Menu Bar
+Barra de título ativa	Active Title Bar
+Barra de título inativa	Inactive Title Bar
+Bateria: %1%%2	Battery: %1%%2
+Bluetooth desligado	Bluetooth off
+Bluetooth ligado	Bluetooth on
+Bluetooth: sem adaptador	Bluetooth: no adapter
+Borda ativa	Active Border
+Borda inativa	Inactive Border
+Brilho da tela	Screen brightness
+C&ores...	C&olors...
+Cabo: %1	Wired: %1
+Calendário	Calendar
+Cancelar	Cancel
+Celular: bateria em 15%	Phone: battery at 15%
+Centralizado	Centered
+Chego às 19h, pode ser?	I\'ll be there at 7 pm, ok?
+Clique para abrir as configurações de rede do KDE	Click to open the KDE network settings
+Clique para desligar/ligar o microfone	Click to turn the microphone off/on
+Clique para tirar/pôr o som	Click to mute/unmute
+Clique: abre a Bandeja. Botão direito: opções.	Click: opens the Tray. Right button: options.
+Conecte o carregador.	Connect the charger.
+Copiar item de programa	Copy Program Item
+Cor da área de trabalho	Desktop Color
+Cor:	Color:
+Cores	Colors
+Cores &básicas:	&Basic Colors:
+Cores pe&rsonalizadas:	C&ustom Colors:
+Da&ta abaixo do relógio analógico	Da&te below the analog clock
+Define o atalho global (ex.: \"Meta+Alt+S\").	Sets the global shortcut (e.g. \"Meta+Alt+S\").
+Definir cores personalizadas	Define Custom Colors
+Desativado	Disabled
+Desempenho	Performance
+Desenvolvimento	Development
+Deserto	Desert
+Desligar	Turn Off
+Desligar a rede (nmcli networking off)	Turn the network off (nmcli networking off)
+Desligar o computador	Shut Down the Computer
+Devolve as bordas e os painéis do Plasma.	Restores the Plasma borders and panels.
+Digite uma linha de comando.	Type a command line.
+Dispositivo conectado	Device connected
+Dispositivos	Devices
+Dispositivos...	Devices...
+Do grupo:	From group:
+Do tamanho de um í&cone	The size of an i&con
+E&lemento da tela:	Screen &Element:
+E&xecutar...	&Run...
+Economia de energia	Power saving
+Editar	Edit
+Educação	Education
+Ejetar	Eject
+Em &cascata	&Cascade
+Equilibrado	Balanced
+Escola: reunião de pais na sexta\nBanco: fatura disponível	School: parent meeting on Friday\nBank: statement available
+Escolha um esquema na lista, ou crie o seu:\n\n1. Clique em Paleta de cores >>.\n2. Escolha o elemento da tela na lista (ou clique nele na prévia).\n3. Clique numa cor básica ou personalizada.\n\nSalvar esquema guarda as cores com um nome. As bordas de todas as janelas mudam junto (quando as bordas clássicas estão ligadas).	Pick a scheme from the list, or create your own:\n\n1. Click Color Palette >>.\n2. Choose the screen element in the list (or click it in the preview).\n3. Click a basic or custom color.\n\nSave Scheme stores the colors under a name. The borders of all windows change too (when classic borders are on).
+Esconder o ícone da Bandeja (abrir pelo relógio)	Hide the Tray icon (open it from the clock)
+Escritório	Office
+Esta sessão do Shell 3.12 será finalizada.	This Shell 3.12 session will end.
+Este computador será desligado.	This computer will shut down.
+Esticado	Stretched
+Excluir	Delete
+Executar	Run
+Face do botão	Button Face
+Favoritos	Favorites
+Fecha e abre de novo o shell312 que está aberto (sem sair da sessão).	Closes and reopens the running shell312 (without leaving the session).
+Fundo da janela	Window Background
+Fundo do aplicativo	Application Workspace
+Gerenciador de Programas	Program Groups
+Gerenciador de Programas - [%1]	Program Groups - [%1]
+Grupo da escola	School group
+Grupo: %1	Group: %1
+Gráficos	Graphics
+Guarda as notificações sem aviso no canto e sem piscar	Keeps notifications without the corner pop-up and without blinking
+Imagens (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.svg)	Images (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.svg)
+Imagens (*.png *.svg *.svgz *.xpm *.ico)	Images (*.png *.svg *.svgz *.xpm *.ico)
+Impede que a tela apague, bloqueie ou que o computador suspenda\n(como no applet de bateria do Plasma). Vale até desmarcar ou sair do Shell 3.12.	Prevents the screen from turning off or locking and the computer from suspending\n(like the Plasma battery applet). Lasts until unchecked or until you exit Shell 3.12.
+Inativa	Inactive
+Instalar Programas	Install Programs
+Internet	Internet
+Ir para a área de trabalho %1	Go to virtual desktop %1
+Item:	Item:
+Jogos	Games
+Lado a lado	Tiled
+Ligando o Bluetooth...	Turning Bluetooth on...
+Ligar	Turn On
+Ligar a rede (nmcli networking on)	Turn the network on (nmcli networking on)
+Limpar ×	Clear ×
+Lista de Tarefas	Window List
+Luz do teclado	Keyboard backlight
+LxA	WxH
+Ma&ximizar	Ma&ximize
+Mi&nimizar	Mi&nimize
+Microfone	Microphone
+Microfone %1%	Microphone %1%
+Microfone desligado	Microphone off
+Minimizar/restaurar as janelas	Minimize/restore the windows
+Monitor do Sistema	System Monitor
+Mostra o nome embaixo dos ícones da área de trabalho (desligado: o nome aparece ao parar o mouse)	Shows the name below the desktop icons (off: the name appears when hovering)
+Mostrar o Gerenciador de Programas	Show Program Groups
+Mover item de programa	Move Program Item
+Multimídia	Multimedia
+Na tomada	Plugged in
+Nenhum pendrive, HD externo, celular ou câmera conectado.	No USB drive, external disk, phone or camera connected.
+Nenhum programa novo foi encontrado.	No new programs were found.
+Nenhuma notificação	No notifications
+Notificação	Notification
+Notificações	Notifications
+Novo	New
+Novo objeto de programa	New Program Object
+Não desligar a tela (Bandeja do Shell 3.12)	Keep the screen on (Shell 3.12 Tray)
+Não desligar a tela nem suspender	Keep the screen on and do not suspend
+Não foi possível abrir	Could not open
+Não foi possível ejetar	Could not eject
+Não foi possível encontrar o programa “%1”.\n\nTalvez ele tenha sido desinstalado. Use Arquivo > Propriedades para corrigir o item.	Could not find the program “%1”.\n\nIt may have been uninstalled. Use File > Properties to fix the item.
+Não foi possível ligar o Bluetooth	Could not turn Bluetooth on
+O Plasma não aceitou o atalho.	Plasma did not accept the shortcut.
+O arquivo %1 não está instalado (instale o pacote .deb ou rode ./instalar.sh).	The file %1 is not installed (install the .deb package or run ./instalar.sh).
+O grupo “%1” tem %2 item(ns). Excluir mesmo assim?	The group “%1” has %2 item(s). Delete it anyway?
+O serviço de atalhos do Plasma (kglobalaccel) não está disponível.	The Plasma shortcut service (kglobalaccel) is not available.
+Oceano	Ocean
+Outros	Other
+P&rocurar...	B&rowse...
+Padrão	Default
+Painel de Controle	System Settings
+Papel de parede	Wallpaper
+Parear...	Pair...
+Perfil de energia	Power profile
+Pode remover com segurança	It is safe to remove
+Principal	Main
+Procu&rar	&Find
+Procu&rar programa...\tCtrl+F	&Find Program...\tCtrl+F
+Procurar	Browse
+Procurar programa	Find Program
+Programa: %1	Program: %1
+Programas adicionados:\n\n%1	Programs added:\n\n%1
+Programas na bandeja	Tray programs
+Propriedades do grupo de programas	Program Group Properties
+Propriedades do item de programa	Program Item Properties
+R&elógio	C&lock
+Realce	Highlight
+Realçado	Highlighted
+Rede &ligada	&Network On
+Rede desligada	Network off
+Rede móvel	Mobile network
+Relógio analógico &e digital	Analog &and digital clock
+Relógio, volume, rede e bateria; os programas da bandeja do sistema e as notificações. Minimizada, mostra um envelope quando chega algo.\n\nShell 3.12 — Autor: Alexandre Ferreira\nhttps://github.com/alexandreafz	Clock, volume, network and battery; the system tray programs and the notifications. When minimized, it shows an envelope when something arrives.\n\nShell 3.12 — Author: Alexandre Ferreira\nhttps://github.com/alexandreafz
+Remover o esquema “%1”?	Remove the scheme “%1”?
+Remoção segura: desmonta e desliga o dispositivo	Safe removal: unmounts and powers off the device
+Responder	Reply
+Reunião de pais confirmada para sexta, 19h.	Parent meeting confirmed for Friday, 7 pm.
+Sair do Shell 3.12	Exit Shell 3.12
+Salva uma imagem da tela (teste).	Saves a screenshot (test).
+Salvar esquema	Save Scheme
+Sem microfone	No microphone
+Sem rede	No network
+Sem som	Muted
+Shell 3.12\nVersão %1	Shell 3.12\nVersion %1
+Sistema	System
+Sistema: %1\nMemória livre:\t%2 (%3)	System: %1\nFree memory:\t%2 (%3)
+Sobre a Bandeja	About the Tray
+Sobre o Shell 3.12	About Shell 3.12
+Som	Sound
+Só relógio &analógico	&Analog clock only
+Só relógio &digital	&Digital clock only
+Tamanho da janela com --gerenciador, ou da imagem com --captura (ex.: 1536x864).	Window size with --gerenciador, or image size with --captura (e.g. 1536x864).
+Tamanho do relógio	Clock Size
+Teclado	Keyboard
+Tem certeza de que deseja excluir o grupo “%1”?	Are you sure you want to delete the group “%1”?
+Tem certeza de que deseja excluir o item “%1”?	Are you sure you want to delete the item “%1”?
+Texto da barra de título ativa	Active Title Bar Text
+Texto da barra de título inativa	Inactive Title Bar Text
+Texto da janela	Window Text
+Texto da\njanela	Window\ntext
+Texto desativado	Disabled Text
+Texto do botão	Button Text
+Texto do menu	Menu Text
+Texto realçado	Highlighted Text
+Tons de cinza	Grayscale
+Tra&zer para a frente	&Bring to Front
+Um shell retrô para o KDE Plasma, feito em C++/Qt6.\nAutor: Alexandre Ferreira · Licença MIT	A retro shell for KDE Plasma, written in C++/Qt6.\nAuthor: Alexandre Ferreira · MIT License
+Usado pela sessão \"Plasma (Shell 3.12)\"; fora dela não faz nada.	Used by the \"Plasma (Shell 3.12)\" session; does nothing outside it.
+Vale na próxima vez que o modo Shell 3.12 for aberto.	Takes effect the next time Shell 3.12 mode is opened.
+Vinho	Wine
+Volume %1%	Volume %1%
+Volume do player	Player volume
+Volume —	Volume —
+dd/MM HH:mm	MM/dd HH:mm
+ddd d/MM	ddd MM/d
+dddd, d 'de' MMMM	dddd, MMMM d
+dddd, d 'de' MMMM 'de' yyyy	dddd, MMMM d, yyyy
+o dispositivo está em uso	the device is in use
+outra ação	another action
+Á&rea de trabalho...	&Desktop...
+Área de trabalho	Desktop
+Área de trabalho do Shell 3.12 para o KDE Plasma.	Shell 3.12 desktop for KDE Plasma.
+Áreas de trabalho (Meta+1 a Meta+4)	Virtual desktops (Meta+1 to Meta+4)
+Í&cone:	I&con:
+Ícones dos programas a&bertos	Icons of &open programs
+“%1” é um esquema do programa. Escolha outro nome.	“%1” is a built-in scheme. Choose another name.

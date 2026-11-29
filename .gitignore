@@ -1,0 +1,7 @@
+build/
+build-deb/
+build-instalar/
+dist/
+# notas pessoais (não vão para o GitHub)
+LEIA-ME-local.md
+resumos.txt

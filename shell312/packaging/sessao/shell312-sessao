@@ -1,0 +1,27 @@
+#!/bin/sh
+# shell312-sessao - sessão "Plasma (Shell 3.12)"
+#
+# É a sessão Plasma normal (KWin, kded, atalhos, bloqueio de tela...), mas sem o
+# plasmashell: quem faz a área de trabalho, a bandeja e as notificações é o
+# shell312 (iniciado pelo /etc/xdg/autostart/shell312.desktop, que só age
+# quando existe a marca criada aqui).
+# O plasmashell é desligado só enquanto esta sessão dura ("mask --runtime") e
+# volta ao normal ao sair, então a sessão Plasma comum não muda.
+
+marca="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/shell312-sessao"
+touch "$marca"
+systemctl --user mask --runtime plasma-plasmashell.service >/dev/null 2>&1
+
+inicio=""
+for c in /usr/lib/*/libexec/plasma-dbus-run-session-if-needed /usr/libexec/plasma-dbus-run-session-if-needed \
+         /usr/lib64/libexec/plasma-dbus-run-session-if-needed /usr/lib/plasma-dbus-run-session-if-needed; do
+    [ -x "$c" ] && inicio="$c" && break
+done
+$inicio startplasma-wayland
+estado=$?
+
+rm -f "$marca"
+systemctl --user unmask --runtime plasma-plasmashell.service >/dev/null 2>&1
+# bordas do KWin, se o shell312 não tiver saído direito (sem tela: plataforma offscreen)
+QT_QPA_PLATFORM=offscreen shell312 --restaurar >/dev/null 2>&1
+exit $estado

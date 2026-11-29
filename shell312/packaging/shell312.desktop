@@ -1,0 +1,36 @@
+[Desktop Entry]
+Type=Application
+Name=Shell 3.12
+GenericName=Retro desktop shell for Plasma
+GenericName[pt_BR]=Shell retrô no lugar do Plasma
+Comment=Retro desktop with a Tray (system tray programs and notifications)
+Comment[pt_BR]=Área de trabalho retrô com Bandeja (programas da bandeja e notificações)
+Exec=shell312
+Icon=shell312
+Terminal=false
+Categories=Qt;KDE;System;
+Keywords=retro;classic;program groups;tray;notifications;
+Keywords[pt_BR]=retrô;clássico;gerenciador de programas;bandeja;notificações;
+StartupNotify=true
+StartupWMClass=shell312
+Actions=Alternar;Bandeja;Gerenciador;Restaurar;
+
+[Desktop Action Alternar]
+Name=Open or close Shell 3.12 mode
+Name[pt_BR]=Abrir ou fechar o modo Shell 3.12
+Exec=shell312 --alternar
+
+[Desktop Action Bandeja]
+Name=Tray (programs and notifications)
+Name[pt_BR]=Bandeja (programas e notificações)
+Exec=shell312 --bandeja
+
+[Desktop Action Gerenciador]
+Name=Program Groups only
+Name[pt_BR]=Só o Gerenciador de Programas
+Exec=shell312 --gerenciador
+
+[Desktop Action Restaurar]
+Name=Restore Plasma borders and panels
+Name[pt_BR]=Restaurar bordas e painéis do Plasma
+Exec=shell312 --restaurar

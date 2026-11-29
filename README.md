@@ -1,0 +1,131 @@
+# Shell 3.12
+
+**A retro desktop shell for KDE Plasma 6, written in C++/Qt6.**
+**Um shell retrô para o KDE Plasma 6, feito em C++/Qt6.**
+
+[English](#english) · [Português](#português)
+
+<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
+![Shell 3.12](shell312/docs/screenshot.png)
+
+---
+
+## English
+
+Shell 3.12 brings back the look and feel of the early-90s desktops (program groups, minimized
+programs as icons, beveled grey buttons, classic window borders) on top of a modern Plasma 6
+desktop, with full 32-bit colors and smooth fonts.
+
+The repository has two programs, which can be installed side by side:
+
+| Program | What it is |
+|---|---|
+| [**shell312**](shell312/) — *Shell 3.12* | The complete shell: replaces `plasmashell` with the retro desktop, program groups, a **Tray** window (clock, volume, network, battery, Bluetooth, devices, system tray programs and notifications), an on-screen indicator for volume/brightness keys and a **"Plasma (Shell 3.12)"** login session. |
+| [**shell312-gerenciador**](shell312-gerenciador/) — *Shell 3.12 Manager* | A lighter version: opens the retro desktop full screen on top of your normal Plasma session and gives everything back when you exit. |
+
+The interface is in English or Brazilian Portuguese, following the system language
+(force one with `SHELL312_IDIOMA=en` or `SHELL312_IDIOMA=pt`).
+
+![Shell 3.12 Manager](shell312-gerenciador/docs/screenshot.png)
+
+### Installing
+
+**Debian / Ubuntu** — build a `.deb` for each program:
+
+```sh
+shell312/packaging/build-deb.sh
+shell312-gerenciador/packaging/build-deb.sh
+sudo apt install ./shell312/dist/shell312_*.deb ./shell312-gerenciador/dist/shell312-gerenciador_*.deb
+```
+
+**Any other distribution** (Fedora, Arch, openSUSE...) — build and install with one script:
+
+```sh
+./instalar.sh                         # both programs, into /usr
+./instalar.sh shell312                # only one of them
+./instalar.sh --desinstalar           # uninstall
+```
+
+The script lists the packages to install if something is missing. Requirements: CMake ≥ 3.19,
+a C++17 compiler, Qt 6 (Widgets, DBus, Sql) and KDE Frameworks 6 (KService, KIO, KConfig, Solid),
+running on KDE Plasma 6 (KWin).
+
+### Using
+
+- **Shell 3.12**: choose the **Plasma (Shell 3.12)** session on the login screen, or run
+  `shell312` inside a normal Plasma session (global shortcut **Meta+Alt+S**).
+- **Shell 3.12 Manager**: run `shell312-gerenciador` (global shortcut **Meta+Alt+G**).
+- If something is left behind after a crash (classic borders, hidden panels): `shell312 --restaurar` (or `shell312-gerenciador --restaurar`).
+- Try it without touching Plasma: `shell312 --janela` (opens in a normal window).
+
+### Author and license
+
+Made by **Alexandre Ferreira** — <https://github.com/alexandreafz>.
+Released under the [MIT License](LICENSE).
+
+If you like it, you can [buy me a coffee](https://buymeacoffee.com/alexandreafz). ☕
+
+*Shell 3.12 is an independent project, not affiliated with or endorsed by any company.
+All product names mentioned belong to their owners.*
+
+---
+
+## Português
+
+O Shell 3.12 traz de volta a aparência das áreas de trabalho do começo dos anos 90 (grupos de
+programas, programas minimizados como ícones, botões cinza em relevo, bordas de janela clássicas)
+sobre um Plasma 6 moderno, com cores de 32 bits e fontes suavizadas.
+
+O repositório tem dois programas, que podem ficar instalados juntos:
+
+| Programa | O que é |
+|---|---|
+| [**shell312**](shell312/) — *Shell 3.12* | O shell completo: substitui o `plasmashell` pela área de trabalho retrô, grupos de programas, uma janela **Bandeja** (relógio, volume, rede, bateria, Bluetooth, dispositivos, programas da bandeja do sistema e notificações), indicador na tela para as teclas de volume/brilho e uma sessão de login **"Plasma (Shell 3.12)"**. |
+| [**shell312-gerenciador**](shell312-gerenciador/) — *Shell 3.12 Gerenciador* | Versão mais leve: abre a área de trabalho retrô em tela cheia sobre a sua sessão Plasma comum e devolve tudo como estava ao sair. |
+
+A interface fica em português do Brasil ou em inglês, conforme o idioma do sistema
+(para forçar um deles: `SHELL312_IDIOMA=pt` ou `SHELL312_IDIOMA=en`).
+
+![Shell 3.12](shell312/docs/captura.png)
+
+### Instalação
+
+**Debian / Ubuntu** — gere um `.deb` para cada programa:
+
+```sh
+shell312/packaging/build-deb.sh
+shell312-gerenciador/packaging/build-deb.sh
+sudo apt install ./shell312/dist/shell312_*.deb ./shell312-gerenciador/dist/shell312-gerenciador_*.deb
+```
+
+**Qualquer outra distribuição** (Fedora, Arch, openSUSE...) — compile e instale com um script:
+
+```sh
+./instalar.sh                         # os dois programas, em /usr
+./instalar.sh shell312                # só um deles
+./instalar.sh --desinstalar           # desinstalar
+```
+
+Se faltar algo, o script mostra os pacotes a instalar. Requisitos: CMake ≥ 3.19, compilador C++17,
+Qt 6 (Widgets, DBus, Sql) e KDE Frameworks 6 (KService, KIO, KConfig, Solid), rodando no KDE
+Plasma 6 (KWin).
+
+### Uso
+
+- **Shell 3.12**: escolha a sessão **Plasma (Shell 3.12)** na tela de login, ou rode `shell312`
+  dentro do Plasma comum (atalho global **Meta+Alt+S**).
+- **Shell 3.12 Gerenciador**: rode `shell312-gerenciador` (atalho global **Meta+Alt+G**).
+- Se algo ficar para trás depois de um travamento (bordas clássicas, painéis ocultos):
+  `shell312 --restaurar` (ou `shell312-gerenciador --restaurar`).
+- Para experimentar sem mexer no Plasma: `shell312 --janela` (abre numa janela comum).
+
+### Autor e licença
+
+Feito por **Alexandre Ferreira** — <https://github.com/alexandreafz>.
+Distribuído sob a [Licença MIT](LICENSE).
+
+Se gostou, você pode [me pagar um café](https://buymeacoffee.com/alexandreafz). ☕
+
+*O Shell 3.12 é um projeto independente, sem vínculo com nenhuma empresa nem endossado por ela.
+Os nomes de produtos citados pertencem aos seus donos.*

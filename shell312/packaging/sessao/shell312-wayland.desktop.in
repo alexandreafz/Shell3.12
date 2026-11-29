@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Plasma (Shell 3.12)
+Comment=Plasma session with Shell 3.12 instead of the panel and desktop
+Comment[pt_BR]=Sessão Plasma com o Shell 3.12 no lugar do painel e da área de trabalho
+Exec=@SHELL312_LIBEXEC@/shell312-sessao
+TryExec=startplasma-wayland
+DesktopNames=KDE

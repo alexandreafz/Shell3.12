@@ -1,0 +1,9 @@
+#!/bin/sh
+# Inicia o shell312 na sessão "Plasma (Shell 3.12)" e o reabre se ele cair.
+# Fora dessa sessão (sem a marca) não faz nada. Sair do Shell 3.12 encerra a sessão.
+marca="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/shell312-sessao"
+[ -e "$marca" ] || exit 0
+while [ -e "$marca" ]; do
+    shell312 --sessao && break   # saiu normalmente
+    sleep 1                          # caiu: abre de novo
+done

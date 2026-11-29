@@ -1,0 +1,8 @@
+<!DOCTYPE RCC><RCC version="1.0"><qresource>
+  <file alias="kwin/metadata.json">kwin/metadata.json</file>
+  <file alias="kwin/contents/ui/main.qml">kwin/contents/ui/main.qml</file>
+  <file alias="kwin/contents/ui/Moldura312.qml">kwin/contents/ui/Moldura312.qml</file>
+  <file alias="kwin/contents/ui/Botao312.qml">kwin/contents/ui/Botao312.qml</file>
+  <file alias="ico/cores.svg">ico/cores.svg</file>
+  <file alias="ico/shell312.svg">ico/shell312.svg</file>
+</qresource></RCC>
