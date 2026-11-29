@@ -71,6 +71,11 @@ running on KDE Plasma 6 (KWin).
 - If something is left behind after a crash (classic borders, hidden panels): `shell312 --restore` (or `shell312-gerenciador --restore`).
 - Try it without touching Plasma: `shell312 --window` (opens in a normal window).
 
+### Suggestion: winfile-qt
+
+To complete the retro desktop, try **[winfile-qt](https://github.com/alexandreafz/winfile-qt)**:
+a classic two-pane file manager (tree and list) for Linux, written in C++/Qt6.
+
 ### ☕ Support the project
 
 If Shell 3.12 helped you, consider buying me a coffee:
@@ -149,6 +154,11 @@ Plasma 6 (KWin).
 - Se algo ficar para trás depois de um travamento (bordas clássicas, painéis ocultos):
   `shell312 --restaurar` (ou `shell312-gerenciador --restaurar`).
 - Para experimentar sem mexer no Plasma: `shell312 --janela` (abre numa janela comum).
+
+### Sugestão: winfile-qt
+
+Para completar a área de trabalho retrô, experimente o **[winfile-qt](https://github.com/alexandreafz/winfile-qt)**:
+um gerenciador de arquivos clássico, com árvore e lista, para Linux, feito em C++/Qt6.
 
 ### ☕ Apoie o projeto
 
