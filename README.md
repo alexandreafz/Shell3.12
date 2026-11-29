@@ -5,8 +5,6 @@
 
 [English](#english) · [Português](#português)
 
-<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
-
 ![Shell 3.12](shell312/docs/screenshot.png)
 
 ---
@@ -59,12 +57,16 @@ running on KDE Plasma 6 (KWin).
 - If something is left behind after a crash (classic borders, hidden panels): `shell312 --restore` (or `shell312-gerenciador --restore`).
 - Try it without touching Plasma: `shell312 --window` (opens in a normal window).
 
+### ☕ Support the project
+
+If Shell 3.12 helped you, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="60" width="217"></a>
+
 ### Author and license
 
 Made by **Alexandre Ferreira** — <https://github.com/alexandreafz>.
 Released under the [MIT License](LICENSE).
-
-If you like it, you can [buy me a coffee](https://buymeacoffee.com/alexandreafz). ☕
 
 *Shell 3.12 is an independent project, not affiliated with or endorsed by any company.
 All product names mentioned belong to their owners.*
@@ -120,12 +122,16 @@ Plasma 6 (KWin).
   `shell312 --restaurar` (ou `shell312-gerenciador --restaurar`).
 - Para experimentar sem mexer no Plasma: `shell312 --janela` (abre numa janela comum).
 
+### ☕ Apoie o projeto
+
+Se o Shell 3.12 te ajudou, considere me pagar um café:
+
+<a href="https://buymeacoffee.com/alexandreafz"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Me pague um café" height="60" width="217"></a>
+
 ### Autor e licença
 
 Feito por **Alexandre Ferreira** — <https://github.com/alexandreafz>.
 Distribuído sob a [Licença MIT](LICENSE).
-
-Se gostou, você pode [me pagar um café](https://buymeacoffee.com/alexandreafz). ☕
 
 *O Shell 3.12 é um projeto independente, sem vínculo com nenhuma empresa nem endossado por ela.
 Os nomes de produtos citados pertencem aos seus donos.*

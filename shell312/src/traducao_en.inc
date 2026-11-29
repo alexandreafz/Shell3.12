@@ -273,7 +273,7 @@ const Par PARES[] = {
     {"Rede desligada", "Network off"},
     {"Rede móvel", "Mobile network"},
     {"Relógio analógico &e digital", "Analog &and digital clock"},
-    {"Relógio, volume, rede e bateria; os programas da bandeja do sistema e as notificações. Minimizada, mostra um envelope quando chega algo.\n\nShell 3.12 — Autor: Alexandre Ferreira\nhttps://github.com/alexandreafz", "Clock, volume, network and battery; the system tray programs and the notifications. When minimized, it shows an envelope when something arrives.\n\nShell 3.12 — Author: Alexandre Ferreira\nhttps://github.com/alexandreafz"},
+    {"Relógio, volume, rede e bateria; os programas da bandeja do sistema e as notificações. Minimizada, mostra um envelope quando chega algo.\n\nShell 3.12 — Autor: Alexandre Ferreira\nhttps://github.com/alexandreafz/Shell3.12", "Clock, volume, network and battery; the system tray programs and the notifications. When minimized, it shows an envelope when something arrives.\n\nShell 3.12 — Author: Alexandre Ferreira\nhttps://github.com/alexandreafz/Shell3.12"},
     {"Remover o esquema “%1”?", "Remove the scheme “%1”?"},
     {"Remoção segura: desmonta e desliga o dispositivo", "Safe removal: unmounts and powers off the device"},
     {"Responder", "Reply"},

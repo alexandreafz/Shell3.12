@@ -351,7 +351,7 @@ void sobre(QWidget *pai) {
                             &d);
     copy->setFont(QFont());
     g->addWidget(copy, 1, 1);
-    auto *link = new QLabel(QStringLiteral("<a href=\"https://github.com/alexandreafz\">https://github.com/alexandreafz</a>"), &d);
+    auto *link = new QLabel(QStringLiteral("<a href=\"https://github.com/alexandreafz/Shell3.12\">https://github.com/alexandreafz/Shell3.12</a>"), &d);
     link->setFont(QFont());
     link->setTextFormat(Qt::RichText);
     link->setOpenExternalLinks(true);
