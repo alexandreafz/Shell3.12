@@ -27,7 +27,21 @@ The interface is in English or Brazilian Portuguese, following the system langua
 
 ![Shell 3.12 Manager](shell312-gerenciador/docs/screenshot.png)
 
-### Installing
+### 📥 Download the package (no building needed)
+
+1. Open the [**latest release**][release] and download the `.deb` files under *Assets*:
+   `shell312_….deb` (Shell 3.12) and/or `shell312-gerenciador_….deb` (Shell 3.12 Manager).
+2. Install them with a double click in your package installer, or in the terminal:
+   ```sh
+   sudo apt install ./shell312_*.deb ./shell312-gerenciador_*.deb
+   ```
+3. Log out and choose **Plasma (Shell 3.12)** on the login screen, or run `shell312` inside
+   your normal Plasma session.
+
+Requires Debian 13 (trixie) or newer, or Ubuntu/Kubuntu 25.04 or newer, with KDE Plasma 6.
+Other distributions: see below.
+
+### Building from source
 
 **Debian / Ubuntu** — build a `.deb` for each program:
 
@@ -91,7 +105,21 @@ A interface fica em português do Brasil ou em inglês, conforme o idioma do sis
 
 ![Shell 3.12](shell312/docs/captura.png)
 
-### Instalação
+### 📥 Baixar o pacote (sem compilar)
+
+1. Abra a [**última versão**][release] e baixe os arquivos `.deb` em *Assets*:
+   `shell312_….deb` (Shell 3.12) e/ou `shell312-gerenciador_….deb` (Shell 3.12 Gerenciador).
+2. Instale com dois cliques no instalador de pacotes, ou no terminal:
+   ```sh
+   sudo apt install ./shell312_*.deb ./shell312-gerenciador_*.deb
+   ```
+3. Saia da sessão e escolha **Plasma (Shell 3.12)** na tela de login, ou rode `shell312` dentro
+   do Plasma comum.
+
+Requer Debian 13 (trixie) ou mais novo, ou Ubuntu/Kubuntu 25.04 ou mais novo, com KDE Plasma 6.
+Outras distribuições: veja abaixo.
+
+### Compilar a partir do código
 
 **Debian / Ubuntu** — gere um `.deb` para cada programa:
 
@@ -135,3 +163,5 @@ Distribuído sob a [Licença MIT](LICENSE).
 
 *O Shell 3.12 é um projeto independente, sem vínculo com nenhuma empresa nem endossado por ela.
 Os nomes de produtos citados pertencem aos seus donos.*
+
+[release]: https://github.com/alexandreafz/Shell3.12/releases/latest

@@ -32,9 +32,8 @@ struct Principal {
 };
 // Grupo "Principal"
 const Principal PRINCIPAL[] = {
-    // gerenciador de arquivos clássico, se houver um instalado (só entra o primeiro que existir)
+    // gerenciador de arquivos clássico (Shell 3.12 Arquivos), se estiver instalado
     {"shell312-arquivos.desktop", "Gerenciador de Arquivos"},
-    {"winfile-qt.desktop", "Gerenciador de Arquivos"},
     {"systemsettings.desktop", "Painel de Controle"},
     {"org.kde.konsole.desktop", "Konsole"},
     {"org.kde.dolphin.desktop", "Dolphin"},
