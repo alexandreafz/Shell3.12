@@ -208,4 +208,5 @@ const Par PARES[] = {
     {"Área de trabalho do Shell 3.12 para o KDE Plasma.", "Shell 3.12 desktop for KDE Plasma."},
     {"Í&cone:", "I&con:"},
     {"“%1” é um esquema do programa. Escolha outro nome.", "“%1” is a built-in scheme. Choose another name."},
+    {"Gerenciador de Arquivos", "Files"},
 };

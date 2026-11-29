@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.19)
-project(shell312 VERSION 1.0.2 LANGUAGES CXX)
+project(shell312 VERSION 1.0.3 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -41,6 +41,8 @@ target_link_libraries(shell312 PRIVATE Qt6::Widgets Qt6::DBus Qt6::Sql KF6::Serv
 
 include(GNUInstallDirs)
 install(TARGETS shell312 RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+# liga/desliga a barra de título do sistema no Firefox e no Chrome
+install(PROGRAMS packaging/shell312-barra-navegadores DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES packaging/shell312.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES res/ico/shell312.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 # sessão "Plasma (Shell 3.12)": o shell312 no lugar do plasmashell

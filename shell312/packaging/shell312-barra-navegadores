@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# shell312-barra-navegadores — liga/desliga a barra de título do sistema (as bordas clássicas do
+# Shell 3.12, desenhadas pelo KWin) no Firefox e no Google Chrome/Chromium. Vale sempre.
+# shell312-barra-navegadores — turns the system title bar (Shell 3.12 classic borders, drawn by
+# KWin) on/off in Firefox and Google Chrome/Chromium. Permanent setting.
+#
+#   shell312-barra-navegadores ligar    | on       usa a barra do sistema / use the system title bar
+#   shell312-barra-navegadores desligar | off      volta ao padrão (abas na barra) / back to default
+#   shell312-barra-navegadores estado   | status   mostra cada perfil / show each profile
+#
+# Os navegadores precisam estar FECHADOS (eles regravam as preferências ao sair).
+# The browsers must be CLOSED (they rewrite their preferences on exit).
+# Antes de mexer, cada arquivo ganha um backup NOME.AAAAMMDDHHMMSS.bak.
+# Before any change, each file gets a backup NAME.YYYYMMDDHHMMSS.bak.
+set -euo pipefail
+
+# idioma das mensagens: português se o sistema estiver em português (SHELL312_IDIOMA força)
+idioma="${SHELL312_IDIOMA:-${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}}"
+case "$idioma" in pt*) PT=1 ;; *) PT=0 ;; esac
+msg() { if [ "$PT" = 1 ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
+
+case "${1:-estado}" in
+    ligar|on) acao=ligar ;;
+    desligar|off) acao=desligar ;;
+    estado|status) acao=estado ;;
+    *) echo "$(msg Uso Usage): $(basename "$0") ligar|desligar|estado  (on|off|status)" >&2; exit 2 ;;
+esac
+carimbo=$(date +%Y%m%d%H%M%S)
+
+# Pastas com perfis (as que não existirem são ignoradas)
+FIREFOX_DIRS=("$HOME/.mozilla/firefox" "$HOME/.var/app/org.mozilla.firefox/.mozilla/firefox")
+CHROME_DIRS=("$HOME/.config/google-chrome" "$HOME/.config/chromium"
+             "$HOME/.var/app/com.google.Chrome/config/google-chrome")
+
+MARCA='// shell312-barra-navegadores'
+PREF_FF='browser.tabs.inTitlebar'
+
+BARRA="$(msg 'barra do sistema' 'system title bar')"
+PADRAO="$(msg 'padrão (abas na barra)' 'default (tabs in the title bar)')"
+
+backup() { cp -p -- "$1" "$1.$carimbo.bak"; }
+
+perfis_firefox() {
+    local d p
+    for d in "${FIREFOX_DIRS[@]}"; do
+        [ -d "$d" ] || continue
+        for p in "$d"/*/; do
+            [ -f "$p/prefs.js" ] && printf '%s\n' "${p%/}"
+        done
+    done
+}
+
+perfis_chrome() {
+    local d p
+    for d in "${CHROME_DIRS[@]}"; do
+        [ -d "$d" ] || continue
+        for p in "$d/Default" "$d"/Profile\ *; do
+            [ -f "$p/Preferences" ] && printf '%s\n' "$p"
+        done
+    done
+}
+
+verificar_fechados() {
+    local abertos=()
+    pgrep -u "$USER" -x 'firefox(-esr|-bin)?' >/dev/null && abertos+=("Firefox")
+    pgrep -u "$USER" -x 'chrome|chromium' >/dev/null && abertos+=("Chrome")
+    if [ ${#abertos[@]} -gt 0 ]; then
+        echo "$(msg 'Feche antes' 'Close first'): ${abertos[*]} ($(msg 'senão eles desfazem a mudança ao sair' 'otherwise they undo the change on exit'))." >&2
+        exit 1
+    fi
+}
+
+precisa_jq() {
+    command -v jq >/dev/null || { echo "$(msg 'Instale o jq para mexer no Chrome.' 'Install jq to change Chrome.')" >&2; exit 1; }
+}
+
+ff_ligar() {
+    local p="$1" u="$1/user.js"
+    [ -f "$u" ] && backup "$u"
+    [ -f "$u" ] && sed -i "/$PREF_FF/d" "$u"
+    printf 'user_pref("%s", 0); %s\n' "$PREF_FF" "$MARCA" >> "$u"
+}
+
+ff_desligar() {
+    local p="$1" u="$1/user.js"
+    if [ -f "$u" ] && grep -q "$PREF_FF" "$u"; then
+        backup "$u"; sed -i "/$PREF_FF/d" "$u"
+        [ -s "$u" ] || rm -f -- "$u"
+    fi
+    if grep -q "$PREF_FF" "$p/prefs.js"; then
+        backup "$p/prefs.js"; sed -i "/$PREF_FF/d" "$p/prefs.js"
+    fi
+}
+
+ff_estado() {
+    if grep -qs "\"$PREF_FF\", 0" "$1/user.js" "$1/prefs.js"; then echo "$BARRA"; else echo "$PADRAO"; fi
+}
+
+ch_ligar() {
+    local f="$1/Preferences" t
+    backup "$f"; t=$(mktemp "$f.XXXXXX")
+    jq -c '.browser.custom_chrome_frame = false' "$f" > "$t" && mv -- "$t" "$f"
+}
+
+ch_desligar() {
+    local f="$1/Preferences" t
+    # Gravar true explícito: sem a chave, o Chrome (Wayland) continua com a barra do sistema.
+    [ "$(jq '.browser.custom_chrome_frame' "$f")" = "true" ] && return 0
+    backup "$f"; t=$(mktemp "$f.XXXXXX")
+    jq -c '.browser.custom_chrome_frame = true' "$f" > "$t" && mv -- "$t" "$f"
+}
+
+ch_estado() {
+    case "$(jq '.browser.custom_chrome_frame' "$1/Preferences")" in
+        false) echo "$BARRA" ;;
+        true)  echo "$PADRAO" ;;
+        *)     msg 'não definido (o Chrome decide; no Wayland usa a barra do sistema)' \
+                   'not set (Chrome decides; on Wayland it uses the system title bar)'; echo ;;
+    esac
+}
+
+[ -n "$(perfis_chrome)" ] && precisa_jq
+case "$acao" in
+    ligar|desligar)
+        verificar_fechados
+        while IFS= read -r p; do
+            [ -n "$p" ] || continue
+            if [ "$acao" = ligar ]; then ff_ligar "$p"; else ff_desligar "$p"; fi
+            echo "Firefox  ${p#$HOME/}: $(ff_estado "$p")"
+        done < <(perfis_firefox)
+        while IFS= read -r p; do
+            [ -n "$p" ] || continue
+            if [ "$acao" = ligar ]; then ch_ligar "$p"; else ch_desligar "$p"; fi
+            echo "Chrome   ${p#$HOME/}: $(ch_estado "$p")"
+        done < <(perfis_chrome)
+        ;;
+    estado)
+        while IFS= read -r p; do [ -n "$p" ] && echo "Firefox  ${p#$HOME/}: $(ff_estado "$p")"; done < <(perfis_firefox)
+        while IFS= read -r p; do [ -n "$p" ] && echo "Chrome   ${p#$HOME/}: $(ch_estado "$p")"; done < <(perfis_chrome)
+        ;;
+esac

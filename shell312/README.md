@@ -49,6 +49,10 @@ shell312 --restore   gives back the Plasma borders and panels
 shell312 --session   used by the Shell 3.12 session (does nothing outside it)
 ```
 
+`shell312-barra-navegadores on|off|status` makes Firefox and Chrome use the system title bar
+(with the classic borders) instead of drawing tabs in it. Close the browsers first; each changed
+file gets a backup.
+
 Both the English and the Portuguese option names work (`--window` = `--janela`).
 
 Settings: `~/.config/shell312/`. Debug: `SHELL312_DEBUG=1 shell312 ...` shows tray items, menus
@@ -99,6 +103,10 @@ shell312 --reiniciar     fecha e abre de novo o shell aberto (ex.: depois de atu
 shell312 --restaurar     devolve bordas e painéis do Plasma
 shell312 --sessao        usado pela sessão Shell 3.12 (fora dela não faz nada)
 ```
+
+`shell312-barra-navegadores ligar|desligar|estado` faz o Firefox e o Chrome usarem a barra de
+título do sistema (com as bordas clássicas) em vez de desenhar as abas nela. Feche os navegadores
+antes; cada arquivo alterado ganha um backup.
 
 Os nomes das opções em inglês também funcionam (`--window` = `--janela`).
 

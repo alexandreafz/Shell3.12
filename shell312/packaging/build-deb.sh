@@ -96,7 +96,7 @@ Section: x11
 Priority: optional
 Installed-Size: ${INSTALLED_SIZE}
 Depends: ${DEPENDS}
-Recommends: qt6-wayland, kwin-wayland | kwin-x11, plasma-workspace
+Recommends: qt6-wayland, kwin-wayland | kwin-x11, plasma-workspace, jq
 Suggests: shell312-gerenciador
 Description: Retro desktop shell for KDE Plasma (replaces plasmashell)
  Shell 3.12 replaces plasmashell with a retro desktop: program groups,

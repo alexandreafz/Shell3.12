@@ -32,6 +32,9 @@ struct Principal {
 };
 // Grupo "Principal"
 const Principal PRINCIPAL[] = {
+    // gerenciador de arquivos clássico, se houver um instalado (só entra o primeiro que existir)
+    {"shell312-arquivos.desktop", "Gerenciador de Arquivos"},
+    {"winfile-qt.desktop", "Gerenciador de Arquivos"},
     {"systemsettings.desktop", "Painel de Controle"},
     {"org.kde.konsole.desktop", "Konsole"},
     {"org.kde.dolphin.desktop", "Dolphin"},
@@ -240,7 +243,11 @@ QList<GrupoProgramas> gruposPadrao() {
     for (const Principal &p : PRINCIPAL) {
         KService::Ptr s = KService::serviceByStorageId(QString::fromLatin1(p.desktop));
         if (!s) continue;
-        principal.itens << itemDe(s, T(p.nome));
+        const QString nome = T(p.nome);
+        if (std::any_of(principal.itens.cbegin(), principal.itens.cend(),
+                        [&nome](const ItemPrograma &i) { return i.nome == nome; }))
+            continue;
+        principal.itens << itemDe(s, nome);
         usados << s->storageId();
         if (qstrcmp(p.desktop, "systemsettings.desktop") == 0) principal.itens << itemCores();
     }
@@ -319,7 +326,7 @@ QList<GrupoProgramas> carregar(bool *existia) {
             tem = tem || std::any_of(g.itens.cbegin(), g.itens.cend(), ehCores);
         if (!tem)
             for (GrupoProgramas &g : l) {
-                if (g.nome != QLatin1String("Principal")) continue;
+                if (g.nome != T("Principal")) continue;
                 int pos = g.itens.size();
                 for (int i = 0; i < g.itens.size(); ++i)
                     if (g.itens[i].desktop == QLatin1String("systemsettings.desktop")) pos = i + 1;
