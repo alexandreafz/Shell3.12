@@ -234,7 +234,7 @@ bool KWin::rodarScript(const QString &codigo, const QString &nome, bool manter) 
     scripting.call(QStringLiteral("unloadScript"), nome);
     QDBusReply<int> id = scripting.call(QStringLiteral("loadScript"), caminho, nome);
     if (!id.isValid() || id.value() < 0) {
-        qWarning("shell312: o KWin recusou o script %s", qPrintable(nome));
+        qWarning("shell312: %s", qPrintable(T("o KWin recusou o script %1").arg(nome)));
         return false;
     }
     QDBusInterface script(SERVICO_KWIN, QStringLiteral("/Scripting/Script%1").arg(id.value()),
@@ -311,7 +311,7 @@ void KWin::pararRastreio() {
 }
 
 void KWin::receber(const QString &json) {
-    if (qEnvironmentVariableIsSet("SHELL312_DEBUG")) qInfo("shell312: janelas %s", qPrintable(json));
+    if (qEnvironmentVariableIsSet("SHELL312_DEBUG")) qInfo("shell312: %s", qPrintable(T("janelas %1").arg(json)));
     QList<JanelaKWin> l;
     const QJsonArray a = QJsonDocument::fromJson(json.toUtf8()).array();
     for (const QJsonValue &v : a) {

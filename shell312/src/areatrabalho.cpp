@@ -81,7 +81,7 @@ void AreaTrabalho::atualizarIconeBandeja() {
         i->setIcone(m_bandeja->icone(piscar && m_aceso));
         static bool ultimo = false;
         if (qEnvironmentVariableIsSet("SHELL312_DEBUG") && piscar != ultimo)
-            qInfo("shell312: icone da Bandeja na area de trabalho: \"%s\" piscando=%d", qPrintable(i->rotulo()), piscar);
+            qInfo("shell312: %s", qPrintable(T("ícone da Bandeja na área de trabalho: \"%1\" piscando=%2").arg(i->rotulo()).arg(piscar)));
         ultimo = piscar;
     }
 }

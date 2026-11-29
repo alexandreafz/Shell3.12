@@ -31,7 +31,7 @@ schemes) and more:
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j$(nproc)
-./build/shell312 --janela      # try it in a normal window, without touching Plasma
+./build/shell312 --window      # try it in a normal window, without touching Plasma
 packaging/build-deb.sh         # Debian/Ubuntu: dist/shell312_<version>-1_<arch>.deb
 ../instalar.sh shell312        # other distributions
 ```
@@ -40,14 +40,16 @@ After installing, choose **Plasma (Shell 3.12)** on the login screen. It also wo
 normal Plasma session (`shell312`, global shortcut Meta+Alt+S).
 
 ```
-shell312                 full-screen mode inside normal Plasma
-shell312 --bandeja       opens the Tray
-shell312 --gerenciador   only the Program Groups window
-shell312 --janela        normal window, without touching Plasma
-shell312 --reiniciar     closes and reopens the running shell (e.g. after an upgrade)
-shell312 --restaurar     gives back the Plasma borders and panels
-shell312 --sessao        used by the Shell 3.12 session (does nothing outside it)
+shell312             full-screen mode inside normal Plasma
+shell312 --tray      opens the Tray
+shell312 --manager   only the Program Groups window
+shell312 --window    normal window, without touching Plasma
+shell312 --restart   closes and reopens the running shell (e.g. after an upgrade)
+shell312 --restore   gives back the Plasma borders and panels
+shell312 --session   used by the Shell 3.12 session (does nothing outside it)
 ```
+
+Both the English and the Portuguese option names work (`--window` = `--janela`).
 
 Settings: `~/.config/shell312/`. Debug: `SHELL312_DEBUG=1 shell312 ...` shows tray items, menus
 and notifications.
@@ -97,6 +99,8 @@ shell312 --reiniciar     fecha e abre de novo o shell aberto (ex.: depois de atu
 shell312 --restaurar     devolve bordas e painéis do Plasma
 shell312 --sessao        usado pela sessão Shell 3.12 (fora dela não faz nada)
 ```
+
+Os nomes das opções em inglês também funcionam (`--window` = `--janela`).
 
 Configuração: `~/.config/shell312/`. Diagnóstico: `SHELL312_DEBUG=1 shell312 ...` mostra itens da
 bandeja, menus e notificações.

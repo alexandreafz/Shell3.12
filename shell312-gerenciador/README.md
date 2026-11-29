@@ -33,20 +33,22 @@ that are really installed, and gives everything back when you exit. C++/Qt6 + KD
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j$(nproc)
-./build/shell312-gerenciador --janela     # try it in a normal window, without touching Plasma
+./build/shell312-gerenciador --window     # try it in a normal window, without touching Plasma
 packaging/build-deb.sh                    # Debian/Ubuntu: dist/shell312-gerenciador_<version>-1_<arch>.deb
 ../instalar.sh shell312-gerenciador       # other distributions
 ```
 
 ```
-shell312-gerenciador                 opens the mode (global shortcut Meta+Alt+G)
-shell312-gerenciador --alternar      opens, or closes if already open (what the shortcut runs)
-shell312-gerenciador --restaurar     gives back the Plasma borders and panels (after a crash)
-shell312-gerenciador --atalho KEYS   sets the global shortcut ("" removes it)
-shell312-gerenciador --janela        normal window, without touching Plasma
-shell312-gerenciador --gerenciador   only the Program Groups window, without touching Plasma
-shell312-gerenciador --captura FILE  saves a screenshot (test)
+shell312-gerenciador                     opens the mode (global shortcut Meta+Alt+G)
+shell312-gerenciador --toggle            opens, or closes if already open (what the shortcut runs)
+shell312-gerenciador --restore           gives back the Plasma borders and panels (after a crash)
+shell312-gerenciador --shortcut KEYS     sets the global shortcut ("" removes it)
+shell312-gerenciador --window            normal window, without touching Plasma
+shell312-gerenciador --manager           only the Program Groups window, without touching Plasma
+shell312-gerenciador --screenshot FILE   saves a screenshot (test)
 ```
+
+Both the English and the Portuguese option names work (`--window` = `--janela`).
 
 Settings: `~/.config/shell312-gerenciador/` (`shell312-gerenciador.ini`, `grupos.ini` — delete it to
 rebuild the groups from the KDE menu). Debug: `SHELL312G_DEBUG=1`.
@@ -99,6 +101,8 @@ shell312-gerenciador --janela        janela comum, sem mexer no Plasma
 shell312-gerenciador --gerenciador   só o Gerenciador de Programas, sem mexer no Plasma
 shell312-gerenciador --captura ARQ   salva uma imagem da tela (teste)
 ```
+
+Os nomes das opções em inglês também funcionam (`--window` = `--janela`).
 
 Configuração: `~/.config/shell312-gerenciador/` (`shell312-gerenciador.ini`, `grupos.ini` — apagar
 remonta os grupos a partir do menu do KDE). Diagnóstico: `SHELL312G_DEBUG=1`.

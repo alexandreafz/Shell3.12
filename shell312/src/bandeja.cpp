@@ -1010,7 +1010,7 @@ void Bandeja::preencherItens() {
         i->setToolTip(s->dica());
         i->setFlags(Qt::ItemIsEnabled);
         if (qEnvironmentVariableIsSet("SHELL312_DEBUG")) {
-            qInfo("shell312: bandeja item \"%s\" atencao=%d icone=%d", qPrintable(s->titulo()), s->pedeAtencao(), !s->icone().isNull());
+            qInfo("shell312: %s", qPrintable(T("item da bandeja \"%1\" atenção=%2 ícone=%3").arg(s->titulo()).arg(s->pedeAtencao()).arg(!s->icone().isNull())));
             if (qEnvironmentVariableIsSet("SHELL312_TESTE_MENU")) QTimer::singleShot(300, s, [s] { s->menu(QPoint(10, 10)); });
         }
     }
@@ -1136,8 +1136,7 @@ void Bandeja::abrirNotificacao(uint id) {
 
 void Bandeja::chegou(const Notificacao &n) {
     if (qEnvironmentVariableIsSet("SHELL312_DEBUG"))
-        qInfo("shell312: notificacao \"%s\" de %s (acoes: %s)", qPrintable(n.titulo), qPrintable(n.programa),
-              qPrintable(n.acoes.join(QLatin1Char(','))));
+        qInfo("shell312: %s", qPrintable(T("notificação \"%1\" de %2 (ações: %3)").arg(n.titulo, n.programa, n.acoes.join(QLatin1Char(',')))));
     const bool olhando = isVisible() && !isMinimized() && isActiveWindow();
     if (!olhando) {
         m_naoLidas.insert(n.id);

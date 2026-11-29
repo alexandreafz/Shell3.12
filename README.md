@@ -56,8 +56,8 @@ running on KDE Plasma 6 (KWin).
 - **Shell 3.12**: choose the **Plasma (Shell 3.12)** session on the login screen, or run
   `shell312` inside a normal Plasma session (global shortcut **Meta+Alt+S**).
 - **Shell 3.12 Manager**: run `shell312-gerenciador` (global shortcut **Meta+Alt+G**).
-- If something is left behind after a crash (classic borders, hidden panels): `shell312 --restaurar` (or `shell312-gerenciador --restaurar`).
-- Try it without touching Plasma: `shell312 --janela` (opens in a normal window).
+- If something is left behind after a crash (classic borders, hidden panels): `shell312 --restore` (or `shell312-gerenciador --restore`).
+- Try it without touching Plasma: `shell312 --window` (opens in a normal window).
 
 ### Author and license
 

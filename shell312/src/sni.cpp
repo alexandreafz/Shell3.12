@@ -1,5 +1,6 @@
 // sni.cpp
 #include "sni.h"
+#include "traducao.h"
 
 #include <QActionGroup>
 #include <QCoreApplication>
@@ -355,7 +356,7 @@ void HospedeiroSni::itemRegistrado(const QString &registro) {
         if (i->registro() == registro) return;
     auto *i = new ItemSni(registro, this);
     if (qEnvironmentVariableIsSet("SHELL312_DEBUG"))
-        qInfo("shell312: registro de bandeja %s (chave %s)", qPrintable(registro), qPrintable(i->chave()));
+        qInfo("shell312: %s", qPrintable(T("registro de bandeja %1 (chave %2)").arg(registro, i->chave())));
     for (ItemSni *o : std::as_const(m_itens))
         if (o->chave() == i->chave()) { // mesmo programa registrado com outro nome
             delete i;
@@ -502,8 +503,9 @@ QMenu *MenuDbus::criar(const QString &servico, const QString &caminho, QWidget *
     preencher(menu, raiz, servico, caminho);
     if (qEnvironmentVariableIsSet("SHELL312_DEBUG"))
         for (QAction *a : menu->actions())
-            qInfo("shell312: menu da bandeja: \"%s\"%s%s", qPrintable(a->text()), a->isSeparator() ? " (separador)" : "",
-                  a->menu() ? " (submenu)" : "");
+            qInfo("shell312: %s", qPrintable(T("menu da bandeja: \"%1\"%2%3")
+                                                 .arg(a->text(), a->isSeparator() ? T(" (separador)") : QString(),
+                                                      a->menu() ? T(" (submenu)") : QString())));
     evento(servico, caminho, 0, QStringLiteral("opened"));
     QObject::connect(menu, &QMenu::aboutToHide, menu, [servico, caminho] { evento(servico, caminho, 0, QStringLiteral("closed")); });
     return menu;

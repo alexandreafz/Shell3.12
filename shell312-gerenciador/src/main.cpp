@@ -206,7 +206,7 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
         QTimer::singleShot(300, [p, dlg, arquivo] {
             QTimer::singleShot(500, [dlg, arquivo] {
                 QWidget *d = QApplication::activeModalWidget();
-                if (!d) { qWarning("captura: nenhum diálogo aberto"); return; }
+                if (!d) { qWarning("%s", qPrintable(T("captura: nenhum diálogo aberto"))); return; }
                 if (auto *campo = d->findChild<QLineEdit *>(); campo && qEnvironmentVariableIsSet("SHELL312G_CAPTURA_TEXTO"))
                     campo->setText(qEnvironmentVariable("SHELL312G_CAPTURA_TEXTO"));
                 if (dlg == QLatin1String("paleta"))
@@ -215,7 +215,7 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
                 QTimer::singleShot(300, [d, arquivo] {
                     QString nome = arquivo;
                     nome.replace(QStringLiteral(".png"), QStringLiteral("-dialogo.png"));
-                    qInfo("captura do diálogo: %s", d->grab().save(nome) ? "salva" : "FALHOU");
+                    qInfo("%s", qPrintable(T("captura do diálogo: %1").arg(d->grab().save(nome) ? T("salva") : T("FALHOU"))));
                     static_cast<QDialog *>(d)->reject();
                 });
             });
@@ -233,7 +233,7 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
         moldura->setTitulo(p->windowTitle());
         QCoreApplication::processEvents();
         const bool ok = a->grab().save(arquivo);
-        qInfo("captura %s: %s", ok ? "salva" : "FALHOU", qPrintable(arquivo));
+        qInfo("%s", qPrintable(T("captura %1: %2").arg(ok ? T("salva") : T("FALHOU"), arquivo)));
         QCoreApplication::exit(ok ? 0 : 1);
     });
     return QApplication::exec();
@@ -253,25 +253,30 @@ int main(int argc, char **argv) {
 
     QCommandLineParser cli;
     cli.setApplicationDescription(T("Área de trabalho do Shell 3.12 para o KDE Plasma."));
+    // cada opção vale em português e em inglês; a ajuda mostra primeiro a do idioma da interface
+    auto nomes = [](const char *pt, const char *en) {
+        return Traducao::ingles() ? QStringList{QString::fromLatin1(en), QString::fromLatin1(pt)}
+                                  : QStringList{QString::fromLatin1(pt), QString::fromLatin1(en)};
+    };
     cli.addHelpOption();
     cli.addVersionOption();
-    QCommandLineOption opAlternar(QStringLiteral("alternar"), T("Abre o modo Shell 3.12, ou fecha se já estiver aberto."));
-    QCommandLineOption opRestaurar(QStringLiteral("restaurar"), T("Devolve as bordas e os painéis do Plasma."));
-    QCommandLineOption opAtalho(QStringLiteral("atalho"), T("Define o atalho global (ex.: \"Meta+Alt+G\")."),
-                                QStringLiteral("teclas"));
-    QCommandLineOption opJanela(QStringLiteral("janela"), T("Abre numa janela comum, sem mexer no Plasma."));
-    QCommandLineOption opGerenciador(QStringLiteral("gerenciador"),
+    QCommandLineOption opAlternar(nomes("alternar", "toggle"), T("Abre o modo Shell 3.12, ou fecha se já estiver aberto."));
+    QCommandLineOption opRestaurar(nomes("restaurar", "restore"), T("Devolve as bordas e os painéis do Plasma."));
+    QCommandLineOption opAtalho(nomes("atalho", "shortcut"), T("Define o atalho global (ex.: \"Meta+Alt+G\")."),
+                                T("teclas"));
+    QCommandLineOption opJanela(nomes("janela", "window"), T("Abre numa janela comum, sem mexer no Plasma."));
+    QCommandLineOption opGerenciador(nomes("gerenciador", "manager"),
                                      T("Abre só o Gerenciador de Programas, sem a área de trabalho e sem mexer no Plasma."));
-    QCommandLineOption opCaptura(QStringLiteral("captura"), T("Salva uma imagem da tela (teste)."),
-                                 QStringLiteral("arquivo"));
-    QCommandLineOption opTamanho(QStringLiteral("tamanho"), T("Tamanho da janela com --gerenciador, ou da imagem com --captura (ex.: 1536x864)."),
+    QCommandLineOption opCaptura(nomes("captura", "screenshot"), T("Salva uma imagem da tela (teste)."),
+                                 T("arquivo"));
+    QCommandLineOption opTamanho(nomes("tamanho", "size"), T("Tamanho da janela com --gerenciador, ou da imagem com --captura (ex.: 1536x864)."),
                                  T("LxA"), QStringLiteral("1536x864"));
     cli.addOptions({opAlternar, opRestaurar, opAtalho, opJanela, opGerenciador, opCaptura, opTamanho});
     cli.process(app);
 
     if (cli.isSet(opRestaurar)) {
         const bool havia = Sessao::restaurarPendente();
-        qInfo(havia ? "Bordas e painéis do Plasma restaurados." : "Nada para restaurar.");
+        qInfo("%s", qPrintable(havia ? T("Bordas e painéis do Plasma restaurados.") : T("Nada para restaurar.")));
         return 0;
     }
     if (cli.isSet(opAtalho)) {
@@ -280,7 +285,7 @@ int main(int argc, char **argv) {
             qCritical("%s", qPrintable(erro));
             return 1;
         }
-        qInfo("Atalho definido: %s", qPrintable(Atalho::atual().toString()));
+        qInfo("%s", qPrintable(T("Atalho definido: %1").arg(Atalho::atual().toString())));
         return 0;
     }
 
@@ -302,7 +307,7 @@ int main(int argc, char **argv) {
         const QStringList t = cli.value(opTamanho).toLower().split(QLatin1Char('x'));
         tamanho = QSize(t.value(0).toInt(), t.value(1).toInt());
         if (t.size() != 2 || tamanho.width() <= 0 || tamanho.height() <= 0) {
-            qCritical("--tamanho deve ser LARGURAxALTURA, por exemplo 1024x768.");
+            qCritical("%s", qPrintable(T("--tamanho deve ser LARGURAxALTURA, por exemplo 1024x768.")));
             return 1;
         }
     }
@@ -333,8 +338,7 @@ int main(int argc, char **argv) {
 
     if (!bus.registerService(SERVICO) ||
         !bus.registerObject(CAMINHO, &shell, QDBusConnection::ExportScriptableSlots)) {
-        qWarning("shell312-gerenciador: não consegui registrar %s no D-Bus; os ícones dos programas minimizados não vão aparecer.",
-                 qPrintable(SERVICO));
+        qWarning("shell312-gerenciador: %s", qPrintable(T("não consegui registrar %1 no D-Bus; os ícones dos programas minimizados não vão aparecer.").arg(SERVICO)));
     }
 
     // Ctrl+C / kill: restaura o Plasma antes de sair

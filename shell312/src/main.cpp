@@ -312,7 +312,7 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
         QTimer::singleShot(1500, [b, arquivo] {
             QString nome = arquivo;
             nome.replace(QStringLiteral(".png"), QStringLiteral("-dialogo.png"));
-            qInfo("captura do diálogo: %s", b->grab().save(nome) ? "salva" : "FALHOU");
+            qInfo("%s", qPrintable(T("captura do diálogo: %1").arg(b->grab().save(nome) ? T("salva") : T("FALHOU"))));
         });
     } else if (dlg == QLatin1String("indicador")) { // SHELL312_CAPTURA_DIALOGO=indicador: volume, microfone mudo e brilho
         auto *ind = new Indicador;
@@ -327,14 +327,14 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
                 exemplos[i]();
                 QString nome = arquivo;
                 nome.replace(QStringLiteral(".png"), QStringLiteral("-indicador%1.png").arg(i + 1));
-                qInfo("captura do indicador: %s", ind->grab().save(nome) ? "salva" : "FALHOU");
+                qInfo("%s", qPrintable(T("captura do indicador: %1").arg(ind->grab().save(nome) ? T("salva") : T("FALHOU"))));
             }
         });
     } else if (!dlg.isEmpty()) {
         QTimer::singleShot(300, [p, dlg, arquivo] {
             QTimer::singleShot(500, [dlg, arquivo] {
                 QWidget *d = QApplication::activeModalWidget();
-                if (!d) { qWarning("captura: nenhum diálogo aberto"); return; }
+                if (!d) { qWarning("%s", qPrintable(T("captura: nenhum diálogo aberto"))); return; }
                 if (auto *campo = d->findChild<QLineEdit *>(); campo && qEnvironmentVariableIsSet("SHELL312_CAPTURA_TEXTO"))
                     campo->setText(qEnvironmentVariable("SHELL312_CAPTURA_TEXTO"));
                 if (dlg == QLatin1String("paleta"))
@@ -343,7 +343,7 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
                 QTimer::singleShot(300, [d, arquivo] {
                     QString nome = arquivo;
                     nome.replace(QStringLiteral(".png"), QStringLiteral("-dialogo.png"));
-                    qInfo("captura do diálogo: %s", d->grab().save(nome) ? "salva" : "FALHOU");
+                    qInfo("%s", qPrintable(T("captura do diálogo: %1").arg(d->grab().save(nome) ? T("salva") : T("FALHOU"))));
                     static_cast<QDialog *>(d)->reject();
                 });
             });
@@ -361,7 +361,7 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
         moldura->setTitulo(p->windowTitle());
         QCoreApplication::processEvents();
         const bool ok = a->grab().save(arquivo);
-        qInfo("captura %s: %s", ok ? "salva" : "FALHOU", qPrintable(arquivo));
+        qInfo("%s", qPrintable(T("captura %1: %2").arg(ok ? T("salva") : T("FALHOU"), arquivo)));
         QCoreApplication::exit(ok ? 0 : 1);
     });
     return QApplication::exec();
@@ -381,23 +381,28 @@ int main(int argc, char **argv) {
 
     QCommandLineParser cli;
     cli.setApplicationDescription(T("Área de trabalho do Shell 3.12 para o KDE Plasma."));
+    // cada opção vale em português e em inglês; a ajuda mostra primeiro a do idioma da interface
+    auto nomes = [](const char *pt, const char *en) {
+        return Traducao::ingles() ? QStringList{QString::fromLatin1(en), QString::fromLatin1(pt)}
+                                  : QStringList{QString::fromLatin1(pt), QString::fromLatin1(en)};
+    };
     cli.addHelpOption();
     cli.addVersionOption();
-    QCommandLineOption opReiniciar(QStringLiteral("reiniciar"),
+    QCommandLineOption opReiniciar(nomes("reiniciar", "restart"),
                                    T("Fecha e abre de novo o shell312 que está aberto (sem sair da sessão)."));
-    QCommandLineOption opAlternar(QStringLiteral("alternar"), T("Abre o modo Shell 3.12, ou fecha se já estiver aberto."));
-    QCommandLineOption opRestaurar(QStringLiteral("restaurar"), T("Devolve as bordas e os painéis do Plasma."));
-    QCommandLineOption opAtalho(QStringLiteral("atalho"), T("Define o atalho global (ex.: \"Meta+Alt+S\")."),
-                                QStringLiteral("teclas"));
-    QCommandLineOption opJanela(QStringLiteral("janela"), T("Abre numa janela comum, sem mexer no Plasma."));
-    QCommandLineOption opGerenciador(QStringLiteral("gerenciador"),
+    QCommandLineOption opAlternar(nomes("alternar", "toggle"), T("Abre o modo Shell 3.12, ou fecha se já estiver aberto."));
+    QCommandLineOption opRestaurar(nomes("restaurar", "restore"), T("Devolve as bordas e os painéis do Plasma."));
+    QCommandLineOption opAtalho(nomes("atalho", "shortcut"), T("Define o atalho global (ex.: \"Meta+Alt+S\")."),
+                                T("teclas"));
+    QCommandLineOption opJanela(nomes("janela", "window"), T("Abre numa janela comum, sem mexer no Plasma."));
+    QCommandLineOption opGerenciador(nomes("gerenciador", "manager"),
                                      T("Abre só o Gerenciador de Programas, sem a área de trabalho e sem mexer no Plasma."));
-    QCommandLineOption opCaptura(QStringLiteral("captura"), T("Salva uma imagem da tela (teste)."),
-                                 QStringLiteral("arquivo"));
-    QCommandLineOption opBandeja(QStringLiteral("bandeja"), T("Abre a Bandeja (programas da bandeja e notificações)."));
-    QCommandLineOption opSessao(QStringLiteral("sessao"),
+    QCommandLineOption opCaptura(nomes("captura", "screenshot"), T("Salva uma imagem da tela (teste)."),
+                                 T("arquivo"));
+    QCommandLineOption opBandeja(nomes("bandeja", "tray"), T("Abre a Bandeja (programas da bandeja e notificações)."));
+    QCommandLineOption opSessao(nomes("sessao", "session"),
                                 T("Usado pela sessão \"Plasma (Shell 3.12)\"; fora dela não faz nada."));
-    QCommandLineOption opTamanho(QStringLiteral("tamanho"), T("Tamanho da janela com --gerenciador, ou da imagem com --captura (ex.: 1536x864)."),
+    QCommandLineOption opTamanho(nomes("tamanho", "size"), T("Tamanho da janela com --gerenciador, ou da imagem com --captura (ex.: 1536x864)."),
                                  T("LxA"), QStringLiteral("1536x864"));
     cli.addOptions({opReiniciar, opAlternar, opRestaurar, opAtalho, opJanela, opGerenciador, opBandeja, opSessao, opCaptura, opTamanho});
     cli.process(app);
@@ -405,7 +410,7 @@ int main(int argc, char **argv) {
     if (cli.isSet(opSessao) && !Sessao::modoSessao()) return 0; // autostart fora da sessão Shell 3.12
     if (cli.isSet(opRestaurar)) {
         const bool havia = Sessao::restaurarPendente();
-        qInfo(havia ? "Bordas e painéis do Plasma restaurados." : "Nada para restaurar.");
+        qInfo("%s", qPrintable(havia ? T("Bordas e painéis do Plasma restaurados.") : T("Nada para restaurar.")));
         return 0;
     }
     if (cli.isSet(opAtalho)) {
@@ -414,7 +419,7 @@ int main(int argc, char **argv) {
             qCritical("%s", qPrintable(erro));
             return 1;
         }
-        qInfo("Atalho definido: %s", qPrintable(Atalho::atual().toString()));
+        qInfo("%s", qPrintable(T("Atalho definido: %1").arg(Atalho::atual().toString())));
         return 0;
     }
 
@@ -436,7 +441,7 @@ int main(int argc, char **argv) {
         const QStringList t = cli.value(opTamanho).toLower().split(QLatin1Char('x'));
         tamanho = QSize(t.value(0).toInt(), t.value(1).toInt());
         if (t.size() != 2 || tamanho.width() <= 0 || tamanho.height() <= 0) {
-            qCritical("--tamanho deve ser LARGURAxALTURA, por exemplo 1024x768.");
+            qCritical("%s", qPrintable(T("--tamanho deve ser LARGURAxALTURA, por exemplo 1024x768.")));
             return 1;
         }
     }
@@ -459,7 +464,7 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (cli.isSet(opReiniciar)) {
-            qInfo("O shell312 não está aberto.");
+            qInfo("%s", qPrintable(T("O shell312 não está aberto.")));
             return 0;
         }
     }
@@ -474,8 +479,7 @@ int main(int argc, char **argv) {
 
     if (!bus.registerService(SERVICO) ||
         !bus.registerObject(CAMINHO, &shell, QDBusConnection::ExportScriptableSlots)) {
-        qWarning("shell312: não consegui registrar %s no D-Bus; os ícones dos programas minimizados não vão aparecer.",
-                 qPrintable(SERVICO));
+        qWarning("shell312: %s", qPrintable(T("não consegui registrar %1 no D-Bus; os ícones dos programas minimizados não vão aparecer.").arg(SERVICO)));
     }
 
     // Ctrl+C / kill: restaura o Plasma antes de sair
@@ -507,7 +511,7 @@ int main(int argc, char **argv) {
         if (osd->registrar())
             QObject::connect(osd, &ServicoOsd::somMudou, shell.janelaBandeja(), &Bandeja::atualizarSom);
         else
-            qWarning("shell312: org.kde.plasmashell já está em uso; o indicador de volume/brilho fica com ele.");
+            qWarning("shell312: %s", qPrintable(T("org.kde.plasmashell já está em uso; o indicador de volume/brilho fica com ele.")));
     }
 
     shell.entrar(cli.isSet(opGerenciador) ? Shell::SoGerenciador

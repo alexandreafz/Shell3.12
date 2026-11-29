@@ -215,8 +215,8 @@ QList<ItemPrograma> favoritosPlasma() {
     lista << resto;
 
     if (qEnvironmentVariableIsSet("SHELL312G_DEBUG"))
-        qInfo("shell312-gerenciador: favoritos: kickoff=%s atividade=%s ordem=%d marcados=%d", qPrintable(instancia), qPrintable(atividade),
-              int(ordem.size()), int(marcados.size()));
+        qInfo("shell312-gerenciador: %s", qPrintable(T("favoritos: kickoff=%1 atividade=%2 ordem=%3 marcados=%4")
+                                            .arg(instancia, atividade).arg(ordem.size()).arg(marcados.size())));
     QList<ItemPrograma> itens;
     QSet<QString> vistos;
     for (QString r : std::as_const(lista)) {
@@ -228,7 +228,7 @@ QList<ItemPrograma> favoritosPlasma() {
         vistos << s->storageId();
         itens << itemDe(s);
     }
-    if (qEnvironmentVariableIsSet("SHELL312G_DEBUG")) qInfo("shell312-gerenciador: favoritos: %d programa(s)", int(itens.size()));
+    if (qEnvironmentVariableIsSet("SHELL312G_DEBUG")) qInfo("shell312-gerenciador: %s", qPrintable(T("favoritos: %1 programa(s)").arg(itens.size())));
     return itens;
 }
 
