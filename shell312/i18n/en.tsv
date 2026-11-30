@@ -76,7 +76,6 @@
 &Procurar...	&Browse...
 &Propriedades...\tAlt+Enter	&Properties...\tAlt+Enter
 &Próxima\tCtrl+F6	Nex&t\tCtrl+F6
-&Página do autor no GitHub	Author\'s &GitHub Page
 &Rede	&Network
 &Rede ligada	&Network On
 &Remover esquema	&Remove Scheme
@@ -272,7 +271,7 @@ Rede &ligada	&Network On
 Rede desligada	Network off
 Rede móvel	Mobile network
 Relógio analógico &e digital	Analog &and digital clock
-Relógio, volume, rede e bateria; os programas da bandeja do sistema e as notificações. Minimizada, mostra um envelope quando chega algo.\n\nShell 3.12 — Autor: Alexandre Ferreira\nhttps://github.com/alexandreafz/Shell3.12	Clock, volume, network and battery; the system tray programs and the notifications. When minimized, it shows an envelope when something arrives.\n\nShell 3.12 — Author: Alexandre Ferreira\nhttps://github.com/alexandreafz/Shell3.12
+Relógio, volume, rede e bateria; os programas da bandeja do sistema e as notificações. Minimizada, mostra um envelope quando chega algo.\n\nShell 3.12 — Autor: Alexandre Ferreira\nGitHub: https://github.com/alexandreafz/alexandreafz\nPágina do projeto: https://github.com/alexandreafz/Shell3.12	Clock, volume, network and battery; the system tray programs and the notifications. When minimized, it shows an envelope when something arrives.\n\nShell 3.12 — Author: Alexandre Ferreira\nGitHub: https://github.com/alexandreafz/alexandreafz\nProject page: https://github.com/alexandreafz/Shell3.12
 Remover o esquema “%1”?	Remove the scheme “%1”?
 Remoção segura: desmonta e desliga o dispositivo	Safe removal: unmounts and powers off the device
 Responder	Reply
@@ -306,7 +305,6 @@ Texto do menu	Menu Text
 Texto realçado	Highlighted Text
 Tons de cinza	Grayscale
 Tra&zer para a frente	&Bring to Front
-Um shell retrô para o KDE Plasma, feito em C++/Qt6.\nAutor: Alexandre Ferreira · Licença MIT	A retro shell for KDE Plasma, written in C++/Qt6.\nAuthor: Alexandre Ferreira · MIT License
 Usado pela sessão \"Plasma (Shell 3.12)\"; fora dela não faz nada.	Used by the \"Plasma (Shell 3.12)\" session; does nothing outside it.
 Vale na próxima vez que o modo Shell 3.12 for aberto.	Takes effect the next time Shell 3.12 mode is opened.
 Vinho	Wine
@@ -345,3 +343,37 @@ teclas	keys
 ícone da Bandeja na área de trabalho: \"%1\" piscando=%2	Tray icon on the desktop: \"%1\" blinking=%2
 “%1” é um esquema do programa. Escolha outro nome.	“%1” is a built-in scheme. Choose another name.
 Gerenciador de Arquivos	Files
+# ajuda rápida, botão de fechar oculto, Sobre (1.0.6)
+&Ajuda rápida...	&Quick Help...
+&Ajuda rápida...\tF1	&Quick Help...\tF1
+Ajuda rápida	Quick Help
+Botão de fechar oculto	Hidden Close Button
+Botão de fechar oculto: um clique aqui, no topo da tela, fecha a janela maximizada	Hidden close button: one click here, at the top of the screen, closes the maximized window
+clique aqui para fechar	click here to close
+Recursos modernos	Modern features
+Autor: Alexandre Ferreira · Licença MIT<br>GitHub: %1<br>Página do projeto: %2	Author: Alexandre Ferreira · MIT License<br>GitHub: %1<br>Project page: %2
+Um shell retrô para o KDE Plasma, feito em C++/Qt6.	A retro shell for KDE Plasma, written in C++/Qt6.
+As janelas mostram só ▼ e ▲ na barra de título, como no estilo clássico, mas o botão de fechar continua lá, <b>oculto</b>: o espaço vazio logo à esquerda do ▼ (da largura de três botões) fecha a janela com um clique, como o X.	Windows show only ▼ and ▲ on the title bar, in the classic style, but the close button is still there, <b>hidden</b>: the empty space just left of ▼ (as wide as three buttons) closes the window with one click, like the X.
+Numa janela <b>maximizada</b>, esse espaço fica no <b>topo da tela</b>, no canto direito, logo à esquerda do ▼.	On a <b>maximized</b> window, that space is at the <b>top of the screen</b>, in the right corner, just left of ▼.
+Outros jeitos de fechar: <b>Alt+F4</b> ou <b>Fechar</b> no menu de controle (a caixa no canto esquerdo da barra de título).	Other ways to close: <b>Alt+F4</b> or <b>Close</b> in the control menu (the box at the left end of the title bar).
+Arquivo, Ctrl+F	File, Ctrl+F
+digite parte do nome e tecle Enter para abrir; <i>Mostrar no grupo</i> mostra onde ele está.	type part of the name and press Enter to open it; <i>Show in Group</i> shows where it is.
+Janela	Window
+Opções	Options
+relógio, volume, rede, bateria, dispositivos, os programas da bandeja do sistema e as notificações agrupadas por programa.	clock, volume, network, battery, devices, the system tray programs and the notifications grouped by program.
+Ícones dos programas abertos	Icons of open programs
+os programas abertos aparecem como ícones na área de trabalho; um clique alterna entre eles.	open programs show up as icons on the desktop; one click switches between them.
+Foco ao passar o mouse	Focus Follows Mouse
+a janela embaixo do mouse recebe o foco, sem clicar.	the window under the mouse gets the focus, without clicking.
+Maximizar acima dos ícones	Maximize Above Icons
+janelas maximizadas não cobrem a fileira de ícones da área de trabalho.	maximized windows do not cover the row of desktop icons.
+alterna entre os programas abertos, em cascata ou lado a lado.	switches between the open programs, cascades or tiles them.
+Cores e Área de trabalho	Colors and Desktop
+esquemas de cores, papel de parede e o atalho global.	color schemes, wallpaper and the global shortcut.
+depois de instalar ou remover programas, os grupos se atualizam.	after installing or removing programs, the groups are updated.
+Teclas	Keys
+Meta mostra o Gerenciador de Programas; Meta+D e Meta+' minimizam e devolvem as janelas; Meta+1…4 trocam de área de trabalho.	Meta shows Program Groups; Meta+D and Meta+' minimize and restore the windows; Meta+1…4 switch virtual desktops.
+botão direito na área de trabalho	right-click on the desktop
+clique com o botão direito do mouse na área de trabalho e escolha <i>Desligar o computador</i>.	right-click on the desktop and choose <i>Shut Down the Computer</i>.
+Ajuda do Gerenciador de Programas	Program Groups Help
+Para abrir esta ajuda de novo, pressione F1.	To open this help again, press F1.

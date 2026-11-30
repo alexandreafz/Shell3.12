@@ -4,6 +4,7 @@
 #include "programas.h"
 
 #include <QDialog>
+#include <QPixmap>
 
 class QLineEdit;
 class QLabel;
@@ -39,6 +40,12 @@ bool desligarComputador(QWidget *pai);
 
 /** Ajuda > Sobre. */
 void sobre(QWidget *pai);
+
+/** Ajuda > Ajuda rápida: os recursos modernos e o botão de fechar oculto. */
+void ajuda(QWidget *pai);
+
+/** Barra de título com a área do botão de fechar oculto marcada (para a ajuda). */
+QPixmap ilustracaoFechar();
 
 /** Opções > Área de trabalho (cor, papel de parede, Plasma, atalho). true = mudou algo. */
 bool areaDeTrabalho(QWidget *pai);

@@ -5,6 +5,7 @@
 #include "atalho.h"
 #include "config.h"
 #include "estilo.h"
+#include "janela312.h"
 
 #include <KService>
 #include <QButtonGroup>
@@ -23,6 +24,10 @@
 #include <QPainter>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
+#include <QGuiApplication>
 #include <QStyle>
 #include <QSysInfo>
 #include <QVBoxLayout>
@@ -346,14 +351,18 @@ void sobre(QWidget *pai) {
     g->addWidget(ic, 0, 0, 4, 1);
     auto *titulo = new QLabel(T("Shell 3.12\nVersão %1").arg(QStringLiteral(SHELL312_VERSAO)), &d);
     g->addWidget(titulo, 0, 1);
-    auto *copy = new QLabel(T("Um shell retrô para o KDE Plasma, feito em C++/Qt6.\n"
-                                           "Autor: Alexandre Ferreira · Licença MIT"),
-                            &d);
+    auto *copy = new QLabel(T("Um shell retrô para o KDE Plasma, feito em C++/Qt6."), &d);
     copy->setFont(QFont());
     g->addWidget(copy, 1, 1);
-    auto *link = new QLabel(QStringLiteral("<a href=\"https://github.com/alexandreafz/Shell3.12\">https://github.com/alexandreafz/Shell3.12</a>"), &d);
+    const QString perfil = QStringLiteral("https://github.com/alexandreafz/alexandreafz");
+    const QString site = QStringLiteral("https://github.com/alexandreafz/Shell3.12");
+    const QString a = QStringLiteral("<a href=\"%1\">%1</a>");
+    auto *link = new QLabel(T("Autor: Alexandre Ferreira · Licença MIT<br>GitHub: %1<br>Página do projeto: %2")
+                                .arg(a.arg(perfil), a.arg(site)),
+                            &d);
     link->setFont(QFont());
     link->setTextFormat(Qt::RichText);
+    link->setTextInteractionFlags(Qt::TextBrowserInteraction);
     link->setOpenExternalLinks(true);
     g->addWidget(link, 2, 1);
     const QStringList mem = memoriaLivre().split(QLatin1Char('|'));
@@ -369,6 +378,158 @@ void sobre(QWidget *pai) {
     QObject::connect(ok, &QPushButton::clicked, &d, &QDialog::accept);
     g->addWidget(ok, 0, 2, Qt::AlignTop);
     d.exec();
+}
+
+// ---------------------------------------------------------------- Ajuda
+
+QPixmap ilustracaoFechar() {
+    constexpr int B = Estilo::borda, AT = Estilo::altTitulo;
+    Janela312 j(QStringLiteral("Konsole"));
+    auto *conteudo = new QWidget;
+    conteudo->setAutoFillBackground(true);
+    QPalette pal = conteudo->palette();
+    pal.setColor(QPalette::Window, Estilo::cor(Estilo::FundoJanela));
+    conteudo->setPalette(pal);
+    j.setConteudo(conteudo);
+    j.setAtiva(true);
+    j.resize(330, 2 * B + AT + 1 + 44);
+    QPixmap px = j.grab();
+    QPainter p(&px);
+    p.setRenderHint(QPainter::Antialiasing);
+    // a área oculta: três botões logo à esquerda do ▼ (o mesmo que o tema do KWin faz)
+    const QRect zona(j.width() - B - 2 * AT - 3 * AT, B, 3 * AT, AT);
+    const QColor vermelho(210, 0, 0);
+    p.setPen(QPen(vermelho, 2, Qt::DashLine));
+    p.drawRect(QRectF(zona).adjusted(1, 1, -1, -1));
+    // seta para cima e o texto embaixo, dentro da janela
+    const int cx = zona.center().x(), y0 = B + AT + 4;
+    p.setPen(QPen(vermelho, 2));
+    p.drawLine(cx, y0 + 16, cx, y0 + 2);
+    p.setBrush(vermelho);
+    p.drawPolygon(QPolygon({QPoint(cx - 5, y0 + 8), QPoint(cx + 5, y0 + 8), QPoint(cx, y0 + 1)}));
+    QFont f = Estilo::fonteSistema();
+    p.setFont(f);
+    const QString txt = T("clique aqui para fechar");
+    const int lt = QFontMetrics(f).horizontalAdvance(txt);
+    p.drawText(QRect(qMin(cx - lt / 2, j.width() - B - lt - 6), y0 + 18, lt + 4, 20), Qt::AlignLeft | Qt::AlignVCenter, txt);
+    return px;
+}
+
+namespace {
+QString textoFechar() {
+    return QStringLiteral("<p style=\"margin: 0px 0px 7px 0px;\">%1</p><p style=\"margin: 0px 0px 7px 0px;\">%2</p><p>%3</p>")
+        .arg(T("As janelas mostram só ▼ e ▲ na barra de título, como no estilo clássico, mas o botão de "
+               "fechar continua lá, <b>oculto</b>: o espaço vazio logo à esquerda do ▼ (da largura de três "
+               "botões) fecha a janela com um clique, como o X."),
+             T("Numa janela <b>maximizada</b>, esse espaço fica no <b>topo da tela</b>, no canto direito, logo "
+               "à esquerda do ▼."),
+             T("Outros jeitos de fechar: <b>Alt+F4</b> ou <b>Fechar</b> no menu de controle (a caixa no canto "
+               "esquerdo da barra de título)."));
+}
+
+/** Janela de ajuda no estilo clássico: área branca com rolagem, título grande, seções em negrito. */
+void janelaAjuda(QWidget *pai, const QString &titulo, const QList<QWidget *> &partes) {
+    Dialogo312 d(pai, titulo);
+    auto *v = new QVBoxLayout(&d);
+    v->setContentsMargins(0, 0, 0, 8);
+    v->setSpacing(8);
+    auto *rolagem = new QScrollArea(&d);
+    rolagem->setFrameShape(QFrame::NoFrame);
+    rolagem->setWidgetResizable(true);
+    rolagem->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rolagem->viewport()->setAutoFillBackground(true);
+    rolagem->viewport()->setPalette(d.palette()); // branco também ao lado do texto, sem rolagem
+    auto *corpo = new QWidget;
+    corpo->setAutoFillBackground(true);
+    corpo->setPalette(d.palette());
+    auto *c = new QVBoxLayout(corpo);
+    c->setContentsMargins(24, 18, 24, 18);
+    c->setSpacing(0);
+    for (QWidget *w : partes) {
+        w->setParent(corpo);
+        c->addWidget(w);
+    }
+    c->addStretch(1);
+    rolagem->setWidget(corpo);
+    v->addWidget(rolagem, 1);
+    auto *h = new QHBoxLayout;
+    h->addStretch(1);
+    auto *ok = new QPushButton(QStringLiteral("OK"), &d);
+    ok->setDefault(true);
+    QObject::connect(ok, &QPushButton::clicked, &d, &QDialog::accept);
+    h->addWidget(ok);
+    h->addSpacing(12);
+    v->addLayout(h);
+    // largura fixa; a altura acompanha o texto, sem passar da tela
+    constexpr int LARG = 600;
+    corpo->setFixedWidth(LARG);
+    const int altTexto = corpo->sizeHint().height();
+    corpo->setMaximumWidth(QWIDGETSIZE_MAX); // sem rolagem, o texto ocupa também o lugar da barra
+    const QRect tela = (pai ? pai->screen() : QGuiApplication::primaryScreen())->availableGeometry();
+    d.resize(LARG + rolagem->verticalScrollBar()->sizeHint().width(),
+             qMin(altTexto + ok->sizeHint().height() + 16, tela.height() - 80));
+    d.exec();
+}
+} // namespace
+
+void ajuda(QWidget *pai) {
+    const auto rotulo = [](const QString &html, int antes = 0, qreal escala = 1.0) {
+        auto *l = new QLabel(html);
+        QFont f; // como na ajuda clássica: texto normal, só os títulos das seções em negrito
+        f.setBold(false);
+        if (escala != 1.0) f.setPointSizeF(f.pointSizeF() * escala);
+        l->setFont(f);
+        l->setStyleSheet(QStringLiteral("font-weight: normal;")); // a folha de estilo põe QLabel em negrito
+        l->setTextFormat(Qt::RichText);
+        l->setWordWrap(true);
+        l->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+        l->setContentsMargins(0, antes, 0, 0);
+        return l;
+    };
+    const auto item = [](const QString &nome, const QString &onde, const QString &txt) {
+        return QStringLiteral("<p style=\"margin: 0px 0px 7px 0px;\"><b>%1</b> (%2): %3</p>").arg(nome, onde, txt);
+    };
+    QList<QWidget *> partes;
+    partes << rotulo(T("Ajuda rápida"), 0, 1.5);
+    partes << rotulo(QStringLiteral("<p>%1</p>").arg(T("Para abrir esta ajuda de novo, pressione F1.")), 6);
+
+    partes << rotulo(QStringLiteral("<p style=\"margin: 0px 0px 4px 0px;\"><b>%1</b></p>").arg(T("Botão de fechar oculto")), 14, 1.1);
+    partes << rotulo(textoFechar());
+    auto *figura = new QLabel;
+    figura->setPixmap(ilustracaoFechar());
+    figura->setAlignment(Qt::AlignLeft);
+    figura->setContentsMargins(0, 10, 0, 0);
+    partes << figura;
+
+    QString h;
+    h += item(T("Desligar o computador"), T("botão direito na área de trabalho"),
+              T("clique com o botão direito do mouse na área de trabalho e escolha <i>Desligar o computador</i>."));
+    h += item(T("Procurar programa"), T("Arquivo, Ctrl+F"),
+              T("digite parte do nome e tecle Enter para abrir; <i>Mostrar no grupo</i> mostra onde ele está."));
+#ifndef SHELL312G_VERSAO
+    h += item(T("Bandeja"), T("Janela"),
+              T("relógio, volume, rede, bateria, dispositivos, os programas da bandeja do sistema e as "
+                "notificações agrupadas por programa."));
+#endif
+    h += item(T("Ícones dos programas abertos"), T("Janela"),
+              T("os programas abertos aparecem como ícones na área de trabalho; um clique alterna entre eles."));
+    h += item(T("Foco ao passar o mouse"), T("Janela"), T("a janela embaixo do mouse recebe o foco, sem clicar."));
+    h += item(T("Maximizar acima dos ícones"), T("Janela"),
+              T("janelas maximizadas não cobrem a fileira de ícones da área de trabalho."));
+    h += item(T("Lista de Tarefas"), QStringLiteral("Ctrl+Esc"),
+              T("alterna entre os programas abertos, em cascata ou lado a lado."));
+    h += item(T("Cores e Área de trabalho"), T("Opções"),
+              T("esquemas de cores, papel de parede e o atalho global."));
+    h += item(T("Atualizar lista de programas"), T("Opções"),
+              T("depois de instalar ou remover programas, os grupos se atualizam."));
+#ifndef SHELL312G_VERSAO
+    h += item(T("Teclas"), QStringLiteral("Meta"),
+              T("Meta mostra o Gerenciador de Programas; Meta+D e Meta+' minimizam e devolvem as janelas; "
+                "Meta+1…4 trocam de área de trabalho."));
+#endif
+    partes << rotulo(QStringLiteral("<p style=\"margin: 0px 0px 4px 0px;\"><b>%1</b></p>").arg(T("Recursos modernos")), 16, 1.1);
+    partes << rotulo(h);
+    janelaAjuda(pai, T("Ajuda do Gerenciador de Programas"), partes);
 }
 
 bool areaDeTrabalho(QWidget *pai) {

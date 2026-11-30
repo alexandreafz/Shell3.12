@@ -870,8 +870,10 @@ Bandeja::Bandeja(QWidget *parent) : QWidget(parent, Qt::Window) {
         Dialogos::mensagem(this, T("Sobre a Bandeja"),
                            T("Relógio, volume, rede e bateria; os programas da bandeja do sistema e as "
                                           "notificações. Minimizada, mostra um envelope quando chega algo.\n\n"
-                                          "Shell 3.12 — Autor: Alexandre Ferreira\nhttps://github.com/alexandreafz/Shell3.12"));
+                                          "Shell 3.12 — Autor: Alexandre Ferreira\nGitHub: https://github.com/alexandreafz/alexandreafz\n"
+                                          "Página do projeto: https://github.com/alexandreafz/Shell3.12"));
     });
+    ma->addAction(T("&Ajuda rápida..."), this, [this] { Dialogos::ajuda(this); });
     v->setMenuBar(mb);
 
     auto *corpo = new QWidget(this);

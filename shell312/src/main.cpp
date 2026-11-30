@@ -34,6 +34,8 @@
 #include <QJsonArray>
 #include <QProcess>
 #include <QLineEdit>
+#include <QMenu>
+#include <QMenuBar>
 #include <QAction>
 #include <QApplication>
 #include <QFile>
@@ -251,6 +253,13 @@ void aoSinal(int) {
     [[maybe_unused]] auto r = ::write(g_sinais[1], &c, 1);
 }
 
+// a caixa de diálogo da captura, para desenhar também na imagem da tela (numa moldura clássica)
+QPixmap &capturaDialogo() {
+    static QPixmap px; // (não pode ser global: QPixmap só depois do QGuiApplication)
+    return px;
+}
+QString g_tituloDialogo;
+
 /** Captura de teste: desenha tudo num widget fora da tela, como se fosse o monitor. */
 int capturar(Shell &s, const QString &arquivo, QSize tela) {
     // janelas de exemplo minimizadas na área de trabalho
@@ -343,13 +352,16 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
                 QTimer::singleShot(300, [d, arquivo] {
                     QString nome = arquivo;
                     nome.replace(QStringLiteral(".png"), QStringLiteral("-dialogo.png"));
-                    qInfo("%s", qPrintable(T("captura do diálogo: %1").arg(d->grab().save(nome) ? T("salva") : T("FALHOU"))));
+                    capturaDialogo() = d->grab();
+                    g_tituloDialogo = d->windowTitle();
+                    qInfo("%s", qPrintable(T("captura do diálogo: %1").arg(capturaDialogo().save(nome) ? T("salva") : T("FALHOU"))));
                     static_cast<QDialog *>(d)->reject();
                 });
             });
             if (dlg == QLatin1String("sair")) Dialogos::sairDoShell(p);
             else if (dlg == QLatin1String("desligar")) Dialogos::desligarComputador(p);
             else if (dlg == QLatin1String("sobre")) Dialogos::sobre(p);
+            else if (dlg == QLatin1String("ajuda")) Dialogos::ajuda(p);
             else if (dlg == QLatin1String("procurar")) {
                 for (QAction *a : p->findChildren<QAction *>())
                     if (a->text().startsWith(T("Procu&rar"))) a->trigger();
@@ -357,10 +369,90 @@ int capturar(Shell &s, const QString &arquivo, QSize tela) {
             else Cores::dialogo(p);
         });
     }
-    QTimer::singleShot(dlg.isEmpty() ? 400 : 2500, [a, moldura, p, arquivo] {
+    // SHELL312_CAPTURA_FECHAR=1: uma janela maximizada, com a área do botão de fechar oculto marcada
+    const bool fechar = qEnvironmentVariableIsSet("SHELL312_CAPTURA_FECHAR");
+    if (fechar) {
+        constexpr int B = Estilo::borda;
+        const int alt = tela.height() - IconeMinimizado::tamanhoUmaLinha().height() - 4 - 2;
+        moldura->setGeometry(-B, -B, tela.width() + 2 * B, alt + 2 * B);
+    }
+    // SHELL312_CAPTURA_MENU=arquivo|opcoes|janela|ajuda: desenha esse menu aberto na imagem
+    const QString menu = qEnvironmentVariable("SHELL312_CAPTURA_MENU");
+    QTimer::singleShot(dlg.isEmpty() ? 400 : 2500, [a, moldura, p, arquivo, menu, fechar] {
         moldura->setTitulo(p->windowTitle());
+        if (!capturaDialogo().isNull()) moldura->setAtiva(false); // o diálogo é que fica ativo
         QCoreApplication::processEvents();
-        const bool ok = a->grab().save(arquivo);
+        QPixmap tela = a->grab();
+        QPainter pt(&tela);
+        if (!menu.isEmpty()) {
+            const QHash<QString, QString> nomes = {{QStringLiteral("arquivo"), T("&Arquivo")},
+                                                   {QStringLiteral("opcoes"), T("&Opções")},
+                                                   {QStringLiteral("janela"), T("&Janela")},
+                                                   {QStringLiteral("ajuda"), T("Aj&uda")}};
+            if (auto *mb = p->findChild<QMenuBar *>())
+                for (QAction *ac : mb->actions()) {
+                    if (ac->text() != nomes.value(menu) || !ac->menu()) continue;
+                    QMenu *m = ac->menu();
+                    emit m->aboutToShow(); // o menu Janela se monta aqui
+                    m->setAttribute(Qt::WA_DontShowOnScreen);
+                    m->ensurePolished();
+                    m->adjustSize();
+                    if (!m->actions().isEmpty()) m->setActiveAction(m->actions().constFirst());
+                    const QRect r = mb->actionGeometry(ac);
+                    // o título do menu aceso, como quando ele está aberto
+                    const QRect rt(mb->mapTo(a, r.topLeft()), r.size());
+                    pt.fillRect(rt, Estilo::cor(Estilo::Realce));
+                    QFont f = mb->font();
+                    pt.setFont(f);
+                    pt.setPen(Estilo::cor(Estilo::TextoRealcado));
+                    QString t = ac->text();
+                    t.remove(QLatin1Char('&'));
+                    pt.drawText(rt, Qt::AlignCenter, t);
+                    pt.drawPixmap(rt.bottomLeft() + QPoint(0, 1), m->grab());
+                }
+        }
+        if (!capturaDialogo().isNull()) {
+            // o diálogo no meio da tela, numa moldura como a do tema do KWin (sem ▼ e ▲)
+            constexpr int B = Estilo::borda, AT = Estilo::altTitulo;
+            const QSize sd = capturaDialogo().deviceIndependentSize().toSize();
+            Janela312 j(g_tituloDialogo);
+            j.setAtiva(true);
+            j.resize(sd.width() + 2 * B, sd.height() + 2 * B + AT + 1);
+            QPixmap f = j.grab();
+            {
+                QPainter pf(&f);
+                pf.fillRect(QRect(j.width() - B - 2 * AT, B, 2 * AT, AT), Estilo::cor(Estilo::TituloAtivo));
+                pf.drawPixmap(B, B + AT + 1, capturaDialogo());
+            }
+            pt.drawPixmap(qMin((tela.width() - j.width()) / 2 + 120, tela.width() - j.width() - 8), qMax(8, (tela.height() - j.height()) / 2 - 20), f);
+        }
+        if (fechar) {
+            // a mesma área do tema do KWin: três botões logo à esquerda do ▼, no topo da tela
+            constexpr int AT = Estilo::altTitulo;
+            const QRect zona(tela.width() - 2 * AT - 3 * AT, 0, 3 * AT, AT);
+            const QColor vermelho(210, 0, 0);
+            pt.setRenderHint(QPainter::Antialiasing);
+            pt.setPen(QPen(vermelho, 3, Qt::DashLine));
+            pt.setBrush(Qt::NoBrush);
+            pt.drawRect(QRectF(zona).adjusted(1.5, 1.5, -1.5, -1.5));
+            const QString txt = T("Botão de fechar oculto: um clique aqui, no topo da tela, fecha a janela maximizada");
+            QFont f = Estilo::fonteSistema();
+            f.setPointSizeF(f.pointSizeF() * 1.25);
+            pt.setFont(f);
+            const QFontMetrics fm(f);
+            const int cx = zona.center().x();
+            const QRect caixa(tela.width() - fm.horizontalAdvance(txt) - 40, AT + 70, fm.horizontalAdvance(txt) + 24, fm.height() + 16);
+            pt.setPen(QPen(vermelho, 3));
+            pt.drawLine(QPoint(cx, caixa.top()), QPoint(cx, AT + 6));
+            pt.setBrush(vermelho);
+            pt.drawPolygon(QPolygon({QPoint(cx - 8, AT + 18), QPoint(cx + 8, AT + 18), QPoint(cx, AT + 3)}));
+            pt.setBrush(QColor(255, 255, 225));
+            pt.drawRect(caixa);
+            pt.setPen(Qt::black);
+            pt.drawText(caixa, Qt::AlignCenter, txt);
+        }
+        pt.end();
+        const bool ok = tela.save(arquivo);
         qInfo("%s", qPrintable(T("captura %1: %2").arg(ok ? T("salva") : T("FALHOU"), arquivo)));
         QCoreApplication::exit(ok ? 0 : 1);
     });

@@ -75,6 +75,32 @@ running on KDE Plasma 6 (KWin).
 - If something is left behind after a crash (classic borders, hidden panels): `shell312 --restore` (or `shell312-gerenciador --restore`).
 - Try it without touching Plasma: `shell312 --window` (opens in a normal window).
 
+### Quick help
+
+> [!TIP]
+> **Hidden close button.** Windows show only ▼ and ▲ on the title bar, in the classic style, but
+> the close button is still there, hidden: **one click on the empty space just left of ▼** (as wide
+> as three buttons) closes the window, like the X. On a **maximized** window that space is at the
+> **top of the screen**, in the right corner. Alt+F4 and *Close* in the control menu also work.
+
+![Hidden close button](shell312/docs/hidden-close.png)
+
+Modern features (all of them are also in **Help → Quick Help**, F1):
+
+- **Shut down the computer**: right-click on the desktop and choose *Shut Down the Computer*.
+- **Find Program** (File, **Ctrl+F**): type part of the name and press Enter; *Show in Group* shows where it is.
+- **Options** and **Window** menus: auto arrange, minimize on use, color schemes, desktop and global
+  shortcut; icons of open programs on the desktop, focus follows mouse, maximize above the icons
+  and the **Tray** (clock, volume, network, battery, devices, tray programs and notifications).
+- **Window List** (**Ctrl+Esc**); **Meta** shows Program Groups, **Meta+D** / **Meta+'** minimize and
+  restore all windows, **Meta+1…4** switch virtual desktops (Shell 3.12).
+
+| Find Program | Options menu | Window menu |
+|---|---|---|
+| ![Find Program](shell312/docs/find.png) | ![Options menu](shell312/docs/options.png) | ![Window menu](shell312/docs/window-menu.png) |
+
+![Quick Help](shell312/docs/help.png)
+
 ### Suggestion: winfile-qt
 
 To complete the retro desktop, try **[winfile-qt](https://github.com/alexandreafz/winfile-qt)**:
@@ -88,7 +114,7 @@ If Shell 3.12 helped you, consider buying me a coffee:
 
 ### Author and license
 
-Made by **Alexandre Ferreira** — <https://github.com/alexandreafz>.
+Made by **Alexandre Ferreira** — <https://github.com/alexandreafz/alexandreafz>.
 Released under the [MIT License](LICENSE).
 
 *Shell 3.12 is an independent project, not affiliated with or endorsed by any company.
@@ -163,6 +189,35 @@ Plasma 6 (KWin).
   `shell312 --restaurar` (ou `shell312-gerenciador --restaurar`).
 - Para experimentar sem mexer no Plasma: `shell312 --janela` (abre numa janela comum).
 
+### Ajuda rápida
+
+> [!TIP]
+> **Botão de fechar oculto.** As janelas mostram só ▼ e ▲ na barra de título, como no estilo
+> clássico, mas o botão de fechar continua lá, oculto: **um clique no espaço vazio logo à esquerda
+> do ▼** (da largura de três botões) fecha a janela, como o X. Numa janela **maximizada**, esse
+> espaço fica no **topo da tela**, no canto direito. Alt+F4 e *Fechar* no menu de controle também
+> funcionam.
+
+![Botão de fechar oculto](shell312/docs/fechar-oculto.png)
+
+Recursos modernos (tudo isso também está em **Ajuda → Ajuda rápida**, F1):
+
+- **Desligar o computador**: clique com o botão direito na área de trabalho e escolha *Desligar o computador*.
+- **Procurar programa** (Arquivo, **Ctrl+F**): digite parte do nome e tecle Enter; *Mostrar no grupo*
+  mostra onde ele está.
+- Menus **Opções** e **Janela**: organizar automaticamente, minimizar ao usar, esquemas de cores,
+  área de trabalho e atalho global; ícones dos programas abertos na área de trabalho, foco ao passar
+  o mouse, maximizar acima dos ícones e a **Bandeja** (relógio, volume, rede, bateria, dispositivos,
+  programas da bandeja e notificações).
+- **Lista de Tarefas** (**Ctrl+Esc**); **Meta** mostra o Gerenciador de Programas, **Meta+D** /
+  **Meta+'** minimizam e devolvem as janelas, **Meta+1…4** trocam de área de trabalho (Shell 3.12).
+
+| Procurar programa | Menu Opções | Menu Janela |
+|---|---|---|
+| ![Procurar programa](shell312/docs/procurar.png) | ![Menu Opções](shell312/docs/opcoes.png) | ![Menu Janela](shell312/docs/janela.png) |
+
+![Ajuda rápida](shell312/docs/ajuda.png)
+
 ### Sugestão: winfile-qt
 
 Para completar a área de trabalho retrô, experimente o **[winfile-qt](https://github.com/alexandreafz/winfile-qt)**:
@@ -176,7 +231,7 @@ Se o Shell 3.12 te ajudou, considere me pagar um café:
 
 ### Autor e licença
 
-Feito por **Alexandre Ferreira** — <https://github.com/alexandreafz>.
+Feito por **Alexandre Ferreira** — <https://github.com/alexandreafz/alexandreafz>.
 Distribuído sob a [Licença MIT](LICENSE).
 
 *O Shell 3.12 é um projeto independente, sem vínculo com nenhuma empresa nem endossado por ela.

@@ -53,6 +53,11 @@ Both the English and the Portuguese option names work (`--window` = `--janela`).
 Settings: `~/.config/shell312-gerenciador/` (`shell312-gerenciador.ini`, `grupos.ini` — delete it to
 rebuild the groups from the KDE menu). Debug: `SHELL312G_DEBUG=1`.
 
+**Hidden close button:** one click on the empty space just left of ▼ on the title bar closes the
+window (on a maximized window, at the top of the screen, in the right corner). See **Help → Quick Help** (F1).
+
+![Hidden close button](../shell312/docs/hidden-close.png)
+
 ## Português
 
 Abre em tela cheia uma área de trabalho retrô por cima da sua sessão KDE Plasma 6 comum, com os
@@ -107,6 +112,11 @@ Os nomes das opções em inglês também funcionam (`--window` = `--janela`).
 Configuração: `~/.config/shell312-gerenciador/` (`shell312-gerenciador.ini`, `grupos.ini` — apagar
 remonta os grupos a partir do menu do KDE). Diagnóstico: `SHELL312G_DEBUG=1`.
 
+**Botão de fechar oculto:** um clique no espaço vazio logo à esquerda do ▼, na barra de título,
+fecha a janela (numa janela maximizada, no topo da tela, no canto direito). Veja **Ajuda → Ajuda rápida** (F1).
+
+![Botão de fechar oculto](../shell312/docs/fechar-oculto.png)
+
 ### Como funciona por dentro
 
 - `src/kwin.cpp` — um script do KWin acompanha as janelas e avisa o programa por D-Bus
@@ -117,4 +127,4 @@ remonta os grupos a partir do menu do KDE). Diagnóstico: `SHELL312G_DEBUG=1`.
 - `src/programas.cpp` — grupos padrão (KApplicationTrader) e execução (KIO::ApplicationLauncherJob).
 - `src/traducao.cpp` + `i18n/en.tsv` — interface em português ou inglês.
 
-Autor / Author: **Alexandre Ferreira** — <https://github.com/alexandreafz> · Licença / License: MIT
+Autor / Author: **Alexandre Ferreira** — <https://github.com/alexandreafz/alexandreafz> · Licença / License: MIT

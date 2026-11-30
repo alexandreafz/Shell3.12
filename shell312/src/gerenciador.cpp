@@ -25,8 +25,6 @@
 #include <QLineEdit>
 #include <QLabel>
 #include <QCloseEvent>
-#include <QDesktopServices>
-#include <QUrl>
 #include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QMenu>
@@ -183,9 +181,7 @@ void GerenciadorProgramas::criarMenus() {
 
     // ---- Ajuda
     QMenu *aj = mb->addMenu(T("Aj&uda"));
-    aj->addAction(T("&Página do autor no GitHub"), this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/alexandreafz")));
-    });
+    aj->addAction(T("&Ajuda rápida...	F1"), QKeySequence(Qt::Key_F1), this, [this] { Dialogos::ajuda(this); });
     aj->addSeparator();
     aj->addAction(T("&Sobre o Shell 3.12..."), this, [this] { Dialogos::sobre(this); });
 

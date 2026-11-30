@@ -58,6 +58,11 @@ Both the English and the Portuguese option names work (`--window` = `--janela`).
 Settings: `~/.config/shell312/`. Debug: `SHELL312_DEBUG=1 shell312 ...` shows tray items, menus
 and notifications.
 
+**Hidden close button:** one click on the empty space just left of ▼ on the title bar closes the
+window (on a maximized window, at the top of the screen, in the right corner). See **Help → Quick Help** (F1).
+
+![Hidden close button](docs/hidden-close.png)
+
 ## Português
 
 O Shell 3.12 completo: a área de trabalho retrô **no lugar do `plasmashell`**, com a **Bandeja**
@@ -113,6 +118,11 @@ Os nomes das opções em inglês também funcionam (`--window` = `--janela`).
 Configuração: `~/.config/shell312/`. Diagnóstico: `SHELL312_DEBUG=1 shell312 ...` mostra itens da
 bandeja, menus e notificações.
 
+**Botão de fechar oculto:** um clique no espaço vazio logo à esquerda do ▼, na barra de título,
+fecha a janela (numa janela maximizada, no topo da tela, no canto direito). Veja **Ajuda → Ajuda rápida** (F1).
+
+![Botão de fechar oculto](docs/fechar-oculto.png)
+
 ### Como funciona por dentro
 
 - `src/sni.cpp` — hospedeiro StatusNotifierItem; menus `com.canonical.dbusmenu` viram QMenu.
@@ -123,4 +133,4 @@ bandeja, menus e notificações.
 - `packaging/sessao/` — `shell312-sessao` (inicia o Plasma sem o plasmashell), `shell312-laco`
   (início automático; reabre se cair) e os `.desktop` da sessão e do autostart.
 
-Autor / Author: **Alexandre Ferreira** — <https://github.com/alexandreafz> · Licença / License: MIT
+Autor / Author: **Alexandre Ferreira** — <https://github.com/alexandreafz/alexandreafz> · Licença / License: MIT
