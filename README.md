@@ -41,6 +41,10 @@ The interface is in English or Brazilian Portuguese, following the system langua
 Requires Debian 13 (trixie) or newer, or Ubuntu/Kubuntu 25.04 or newer, with KDE Plasma 6.
 Other distributions: see below.
 
+> **Tested only on Debian 13.8** (KDE Plasma 6). Shell 3.12, like
+> [winfile-qt](https://github.com/alexandreafz/winfile-qt), has not been tested on other
+> distributions or versions yet.
+
 ### Building from source
 
 **Debian / Ubuntu** — build a `.deb` for each program:
@@ -123,6 +127,10 @@ A interface fica em português do Brasil ou em inglês, conforme o idioma do sis
 
 Requer Debian 13 (trixie) ou mais novo, ou Ubuntu/Kubuntu 25.04 ou mais novo, com KDE Plasma 6.
 Outras distribuições: veja abaixo.
+
+> **Testado só no Debian 13.8** (KDE Plasma 6). O Shell 3.12, assim como o
+> [winfile-qt](https://github.com/alexandreafz/winfile-qt), ainda não foi testado em outras
+> distribuições ou versões.
 
 ### Compilar a partir do código
 
