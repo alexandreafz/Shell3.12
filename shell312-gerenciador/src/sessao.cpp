@@ -73,7 +73,7 @@ QByteArray comCores(const QString &arquivo, const QByteArray &dados) {
     return t.toUtf8();
 }
 
-const QString TEMA = QStringLiteral("shell312-gerenciador");
+const QString TEMA = QStringLiteral("shell312g"); // igual ao Id de res/kwin/metadata.json
 QString nomeKWin(const QString &nome) { return QStringLiteral("kwin4_decoration_qml_") + nome; }
 
 /** Copia o tema de bordas (QML, dos recursos: res/kwin) com as cores do esquema para
